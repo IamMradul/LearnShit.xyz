@@ -137,7 +137,7 @@ export const NotFoundPage: React.FC = () => {
           </a>
 
           <a
-            href="/dsa"
+            href="/cheatsheet"
             style={{
               display: 'inline-flex',
               alignItems: 'center',
@@ -154,7 +154,7 @@ export const NotFoundPage: React.FC = () => {
             }}
           >
             <BookOpen size={16} aria-hidden="true" />
-            <span>DSA Guides</span>
+            <span>Cheatsheet</span>
           </a>
         </nav>
       </div>

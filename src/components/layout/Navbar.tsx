@@ -138,7 +138,7 @@ export const Navbar: React.FC<NavbarProps> = ({
     if (onOpenDsa) {
       onOpenDsa();
     } else {
-      navigate('/dsa');
+      navigate('/cheatsheet');
     }
   };
 
@@ -298,46 +298,6 @@ export const Navbar: React.FC<NavbarProps> = ({
             className="navbar-desktop-nav"
             aria-label="Main Navigation"
           >
-            {/* Visualizer / IDE */}
-            <a
-              href="/visualizer"
-              onClick={(e) => {
-                e.preventDefault();
-                handleVisualizerClick();
-              }}
-              style={{
-                display: 'inline-flex',
-                alignItems: 'center',
-                gap: 7,
-                padding: '6px 13px',
-                borderRadius: 8,
-                background: isIdeActive ? 'rgba(214, 82, 58, 0.14)' : 'transparent',
-                border: isIdeActive ? '1px solid rgba(214, 82, 58, 0.35)' : '1px solid transparent',
-                color: isIdeActive ? 'var(--text-primary)' : 'var(--text-secondary)',
-                fontFamily: "'Inter', sans-serif",
-                fontSize: 13,
-                fontWeight: 600,
-                cursor: 'pointer',
-                textDecoration: 'none',
-                transition: 'all 0.18s ease',
-              }}
-              onMouseEnter={(e) => {
-                if (!isIdeActive) {
-                  e.currentTarget.style.color = 'var(--text-primary)';
-                  e.currentTarget.style.background = isLight ? 'rgba(16, 18, 22, 0.06)' : 'rgba(247, 245, 239, 0.05)';
-                }
-              }}
-              onMouseLeave={(e) => {
-                if (!isIdeActive) {
-                  e.currentTarget.style.color = 'var(--text-secondary)';
-                  e.currentTarget.style.background = 'transparent';
-                }
-              }}
-            >
-              <Code2 size={15} style={{ color: isIdeActive ? 'var(--accent, #D6523A)' : 'inherit' }} />
-              <span>Visualizer</span>
-            </a>
-
             {/* Algorithm Playgrounds / Catalog */}
             <a
               href="/playgrounds"
@@ -378,9 +338,90 @@ export const Navbar: React.FC<NavbarProps> = ({
               <span>AlgoFactory</span>
             </a>
 
-            {/* DSA Guide (Data Structures & Algorithms Encyclopedia) */}
+            {/* Visualizer / IDE */}
             <a
-              href="/dsa"
+              href="/visualizer"
+              onClick={(e) => {
+                e.preventDefault();
+                handleVisualizerClick();
+              }}
+              style={{
+                display: 'inline-flex',
+                alignItems: 'center',
+                gap: 7,
+                padding: '6px 13px',
+                borderRadius: 8,
+                background: isIdeActive ? 'rgba(214, 82, 58, 0.14)' : 'transparent',
+                border: isIdeActive ? '1px solid rgba(214, 82, 58, 0.35)' : '1px solid transparent',
+                color: isIdeActive ? 'var(--text-primary)' : 'var(--text-secondary)',
+                fontFamily: "'Inter', sans-serif",
+                fontSize: 13,
+                fontWeight: 600,
+                cursor: 'pointer',
+                textDecoration: 'none',
+                transition: 'all 0.18s ease',
+              }}
+              onMouseEnter={(e) => {
+                if (!isIdeActive) {
+                  e.currentTarget.style.color = 'var(--text-primary)';
+                  e.currentTarget.style.background = isLight ? 'rgba(16, 18, 22, 0.06)' : 'rgba(247, 245, 239, 0.05)';
+                }
+              }}
+              onMouseLeave={(e) => {
+                if (!isIdeActive) {
+                  e.currentTarget.style.color = 'var(--text-secondary)';
+                  e.currentTarget.style.background = 'transparent';
+                }
+              }}
+            >
+              <Code2 size={15} style={{ color: isIdeActive ? 'var(--accent, #D6523A)' : 'inherit' }} />
+              <span>Visualizer</span>
+            </a>
+
+            {/* Resources (Problem Sheets) */}
+            <a
+              href="/resources?tab=sheets"
+              onClick={(e) => {
+                e.preventDefault();
+                handleResourcesClick('sheets');
+              }}
+              id="navbar-resources-btn"
+              style={{
+                display: 'inline-flex',
+                alignItems: 'center',
+                gap: 7,
+                padding: '6px 13px',
+                borderRadius: 8,
+                background: isSheetsActive ? 'rgba(214, 82, 58, 0.14)' : 'transparent',
+                border: isSheetsActive ? '1px solid rgba(214, 82, 58, 0.35)' : '1px solid transparent',
+                color: isSheetsActive ? 'var(--text-primary)' : 'var(--text-secondary)',
+                fontFamily: "'Inter', sans-serif",
+                fontSize: 13,
+                fontWeight: 600,
+                cursor: 'pointer',
+                textDecoration: 'none',
+                transition: 'all 0.18s ease',
+              }}
+              onMouseEnter={(e) => {
+                if (!isSheetsActive) {
+                  e.currentTarget.style.color = 'var(--text-primary)';
+                  e.currentTarget.style.background = isLight ? 'rgba(16, 18, 22, 0.06)' : 'rgba(247, 245, 239, 0.05)';
+                }
+              }}
+              onMouseLeave={(e) => {
+                if (!isSheetsActive) {
+                  e.currentTarget.style.color = 'var(--text-secondary)';
+                  e.currentTarget.style.background = 'transparent';
+                }
+              }}
+            >
+              <FileText size={15} style={{ color: isSheetsActive ? 'var(--accent, #D6523A)' : 'inherit' }} />
+              <span>DSA Sheet</span>
+            </a>
+
+            {/* Cheatsheet */}
+            <a
+              href="/cheatsheet"
               onClick={(e) => {
                 e.preventDefault();
                 handleDsaClick();
@@ -458,47 +499,6 @@ export const Navbar: React.FC<NavbarProps> = ({
             >
               <BookOpen size={15} style={{ color: isBooksActive ? 'var(--accent, #D6523A)' : 'inherit' }} />
               <span>Library</span>
-            </a>
-
-            {/* Resources (Problem Sheets) */}
-            <a
-              href="/resources?tab=sheets"
-              onClick={(e) => {
-                e.preventDefault();
-                handleResourcesClick('sheets');
-              }}
-              id="navbar-resources-btn"
-              style={{
-                display: 'inline-flex',
-                alignItems: 'center',
-                gap: 7,
-                padding: '6px 13px',
-                borderRadius: 8,
-                background: isSheetsActive ? 'rgba(214, 82, 58, 0.14)' : 'transparent',
-                border: isSheetsActive ? '1px solid rgba(214, 82, 58, 0.35)' : '1px solid transparent',
-                color: isSheetsActive ? 'var(--text-primary)' : 'var(--text-secondary)',
-                fontFamily: "'Inter', sans-serif",
-                fontSize: 13,
-                fontWeight: 600,
-                cursor: 'pointer',
-                textDecoration: 'none',
-                transition: 'all 0.18s ease',
-              }}
-              onMouseEnter={(e) => {
-                if (!isSheetsActive) {
-                  e.currentTarget.style.color = 'var(--text-primary)';
-                  e.currentTarget.style.background = isLight ? 'rgba(16, 18, 22, 0.06)' : 'rgba(247, 245, 239, 0.05)';
-                }
-              }}
-              onMouseLeave={(e) => {
-                if (!isSheetsActive) {
-                  e.currentTarget.style.color = 'var(--text-secondary)';
-                  e.currentTarget.style.background = 'transparent';
-                }
-              }}
-            >
-              <FileText size={15} style={{ color: isSheetsActive ? 'var(--accent, #D6523A)' : 'inherit' }} />
-              <span>DSA Sheet</span>
             </a>
           </nav>
 
@@ -645,36 +645,6 @@ export const Navbar: React.FC<NavbarProps> = ({
           }}
         >
           <a
-            href="/visualizer"
-            onClick={(e) => {
-              e.preventDefault();
-              handleVisualizerClick();
-            }}
-            style={{
-              display: 'flex',
-              alignItems: 'center',
-              justifyContent: 'space-between',
-              padding: '12px 16px',
-              borderRadius: 8,
-              background: 'var(--bg-tertiary)',
-              border: '1px solid var(--border)',
-              color: 'var(--text-primary)',
-              fontFamily: "'Inter', sans-serif",
-              fontSize: 14,
-              fontWeight: 600,
-              textDecoration: 'none',
-              cursor: 'pointer',
-              textAlign: 'left',
-            }}
-          >
-            <div style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
-              <Code2 size={16} color="var(--accent, #D6523A)" />
-              <span>Visualizer (IDE)</span>
-            </div>
-            <ChevronRight size={14} style={{ opacity: 0.5 }} />
-          </a>
-
-          <a
             href="/playgrounds"
             onClick={(e) => {
               e.preventDefault();
@@ -705,7 +675,67 @@ export const Navbar: React.FC<NavbarProps> = ({
           </a>
 
           <a
-            href="/dsa"
+            href="/visualizer"
+            onClick={(e) => {
+              e.preventDefault();
+              handleVisualizerClick();
+            }}
+            style={{
+              display: 'flex',
+              alignItems: 'center',
+              justifyContent: 'space-between',
+              padding: '12px 16px',
+              borderRadius: 8,
+              background: 'var(--bg-tertiary)',
+              border: '1px solid var(--border)',
+              color: 'var(--text-primary)',
+              fontFamily: "'Inter', sans-serif",
+              fontSize: 14,
+              fontWeight: 600,
+              textDecoration: 'none',
+              cursor: 'pointer',
+              textAlign: 'left',
+            }}
+          >
+            <div style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
+              <Code2 size={16} color="var(--accent, #D6523A)" />
+              <span>Visualizer (IDE)</span>
+            </div>
+            <ChevronRight size={14} style={{ opacity: 0.5 }} />
+          </a>
+
+          <a
+            href="/resources?tab=sheets"
+            onClick={(e) => {
+              e.preventDefault();
+              handleResourcesClick('sheets');
+            }}
+            style={{
+              display: 'flex',
+              alignItems: 'center',
+              justifyContent: 'space-between',
+              padding: '12px 16px',
+              borderRadius: 8,
+              background: isSheetsActive ? 'rgba(214, 82, 58, 0.15)' : 'var(--bg-tertiary)',
+              border: isSheetsActive ? '1px solid rgba(214, 82, 58, 0.4)' : '1px solid var(--border)',
+              color: 'var(--text-primary)',
+              fontFamily: "'Inter', sans-serif",
+              fontSize: 14,
+              fontWeight: 600,
+              textDecoration: 'none',
+              cursor: 'pointer',
+              textAlign: 'left',
+            }}
+          >
+            <div style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
+              <FileText size={16} color="var(--accent, #D6523A)" />
+              <span>DSA Sheet</span>
+            </div>
+            <ChevronRight size={14} style={{ opacity: 0.5 }} />
+          </a>
+
+          <a
+            href="/cheatsheet"
             onClick={(e) => {
               e.preventDefault();
               handleDsaClick();
@@ -760,36 +790,6 @@ export const Navbar: React.FC<NavbarProps> = ({
             <div style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
               <BookOpen size={16} color="var(--accent, #D6523A)" />
               <span>Library</span>
-            </div>
-            <ChevronRight size={14} style={{ opacity: 0.5 }} />
-          </a>
-
-          <a
-            href="/resources?tab=sheets"
-            onClick={(e) => {
-              e.preventDefault();
-              handleResourcesClick('sheets');
-            }}
-            style={{
-              display: 'flex',
-              alignItems: 'center',
-              justifyContent: 'space-between',
-              padding: '12px 16px',
-              borderRadius: 8,
-              background: isSheetsActive ? 'rgba(214, 82, 58, 0.15)' : 'var(--bg-tertiary)',
-              border: isSheetsActive ? '1px solid rgba(214, 82, 58, 0.4)' : '1px solid var(--border)',
-              color: 'var(--text-primary)',
-              fontFamily: "'Inter', sans-serif",
-              fontSize: 14,
-              fontWeight: 600,
-              textDecoration: 'none',
-              cursor: 'pointer',
-              textAlign: 'left',
-            }}
-          >
-            <div style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
-              <FileText size={16} color="var(--accent, #D6523A)" />
-              <span>DSA Sheet</span>
             </div>
             <ChevronRight size={14} style={{ opacity: 0.5 }} />
           </a>

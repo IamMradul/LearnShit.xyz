@@ -211,14 +211,14 @@ export const SEO_PAGES: Record<string, PageSeoConfig> = {
   },
 
   dsa: {
-    title: 'Data Structures & Algorithms DSA Guide | LearnShit',
+    title: 'Cheatsheet | LearnShit',
     description:
-      'Comprehensive reference of data structures and algorithms with time and space complexity, key invariants, curated interview problems, and code snippets.',
-    canonicalUrl: `${SITE_URL}/dsa`,
+      'Use the Cheatsheet to compare time and space complexities for data structures, algorithms, and their operations.',
+    canonicalUrl: `${SITE_URL}/cheatsheet`,
     ogType: 'article',
     ogImage: DEFAULT_OG_IMAGE,
     keywords: [
-      'dsa guide',
+      'Cheatsheet',
       'data structures reference',
       'algorithm time complexity',
       'coding interview algorithms',
@@ -226,15 +226,15 @@ export const SEO_PAGES: Record<string, PageSeoConfig> = {
     ],
     breadcrumbs: [
       { name: 'Home', url: `${SITE_URL}/` },
-      { name: 'DSA Guide', url: `${SITE_URL}/dsa` },
+      { name: 'Cheatsheet', url: `${SITE_URL}/cheatsheet` },
     ],
     structuredData: [
       {
         '@context': 'https://schema.org',
         '@type': 'Article',
-        headline: 'Comprehensive Data Structures & Algorithms (DSA) Interactive Guide',
+        headline: 'Cheatsheet',
         description:
-          'Reference guide covering time and space complexities, invariants, and implementation patterns for essential data structures and algorithms.',
+          'Compare time and space complexities for data structures, algorithms, and their operations.',
         datePublished: '2026-01-15T00:00:00+00:00',
         dateModified: '2026-11-24T00:00:00+00:00',
         author: {
@@ -251,7 +251,7 @@ export const SEO_PAGES: Record<string, PageSeoConfig> = {
         },
         mainEntityOfPage: {
           '@type': 'WebPage',
-          '@id': `${SITE_URL}/dsa`,
+          '@id': `${SITE_URL}/cheatsheet`,
         },
         image: DEFAULT_OG_IMAGE,
       },
@@ -268,8 +268,8 @@ export const SEO_PAGES: Record<string, PageSeoConfig> = {
           {
             '@type': 'ListItem',
             position: 2,
-            name: 'DSA Guide',
-            item: `${SITE_URL}/dsa`,
+            name: 'Cheatsheet',
+            item: `${SITE_URL}/cheatsheet`,
           },
         ],
       },
@@ -467,7 +467,7 @@ export const SEO_PAGES: Record<string, PageSeoConfig> = {
   'not-found': {
     title: 'Page Not Found (404 Error) | LearnShit',
     description:
-      'The requested page could not be found. Explore our interactive algorithm visualizers, DSA guides, and coding playgrounds from the LearnShit homepage.',
+      'The requested page could not be found. Explore our interactive algorithm visualizers, the Cheatsheet, and coding playgrounds from the LearnShit homepage.',
     canonicalUrl: `${SITE_URL}/404`,
     ogType: 'website',
     ogImage: DEFAULT_OG_IMAGE,

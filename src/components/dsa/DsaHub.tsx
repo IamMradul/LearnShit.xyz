@@ -150,7 +150,7 @@ export const DsaHub: React.FC<DsaHubProps> = ({ onBackToHome }) => {
             </button>
             <span style={{ opacity: 0.35 }}>/</span>
             <span style={{ color: 'var(--text-primary)', fontWeight: 600 }}>
-              Complexity Reference
+              Cheatsheet
             </span>
           </div>
 
@@ -231,7 +231,7 @@ export const DsaHub: React.FC<DsaHubProps> = ({ onBackToHome }) => {
                 marginBottom: 8,
               }}
             >
-              Asymptotic Cheat Sheet
+              Time &amp; Space Complexities
             </div>
             <h1
               style={{
@@ -245,7 +245,7 @@ export const DsaHub: React.FC<DsaHubProps> = ({ onBackToHome }) => {
                 color: 'var(--text-primary)',
               }}
             >
-              Time &amp; Space Complexities
+              Cheatsheet
             </h1>
           </div>
 
