@@ -1,3 +1,5 @@
+import { BooksSearchSuggestions, suggestionsId } from './BooksSearchSuggestions';
+import { rankBookSuggestions, titleMatchIndex } from './bookSuggestions';
 import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { ArrowLeft, ArrowRight, ChevronLeft, BookOpen, Download, Play, Search, X } from 'lucide-react';
 import { ALGORITHM_PRESETS } from '../../engine/presets';
@@ -292,13 +294,30 @@ export const BooksPage: React.FC = () => {
   const [isMobile, setIsMobile] = useState<boolean>(false);
   const [cursorMode, setCursorMode] = useState<'none' | 'spine' | 'cover'>('none');
 
+  const searchField = useRef<HTMLDivElement>(null);
+  const [suggesting, setSuggesting] = useState(false);
+  const [highlighted, setHighlighted] = useState(-1);
+  const suggestions = useMemo(() => rankBookSuggestions(searchQuery, allBooks), [searchQuery, allBooks]);
+  const showSuggestions = suggesting && !!searchQuery.trim() && !bookId && !indexOpen;
+  const dismissSuggestions = useCallback(() => {
+    setSuggesting(false);
+    setHighlighted(-1);
+  }, []);
+
+  function selectSuggestion(id: string) {
+    dismissSuggestions();
+    setSelectedCategory('All');
+    searchField.current?.querySelector('input')?.blur();
+    openBook(id);
+  }
+
   const filteredBooks = useMemo(() => {
     const q = searchQuery.trim().toLowerCase();
     return allBooks.filter((b) => {
       if (selectedCategory !== 'All' && b.domain !== selectedCategory) return false;
       if (q) {
         return (
-          b.title.toLowerCase().includes(q) ||
+          titleMatchIndex(b.title, q) >= 0 ||
           b.author.toLowerCase().includes(q) ||
           b.folder.toLowerCase().includes(q) ||
           b.category.toLowerCase().includes(q) ||
@@ -604,7 +623,7 @@ export const BooksPage: React.FC = () => {
 
         {/* Minimal hairline search bar */}
         <div style={{ display: 'flex', alignItems: 'center', gap: 12, width: isMobile ? '100%' : undefined }}>
-          <div
+          <div ref={searchField}
             style={{
               display: 'inline-flex',
               alignItems: 'center',
@@ -618,9 +637,35 @@ export const BooksPage: React.FC = () => {
             <Search size={12} style={{ opacity: 0.55 }} />
             <input
               type="text"
+              role="combobox"
+              aria-label="Search library books"
+              aria-autocomplete="list"
+              aria-expanded={showSuggestions}
+              aria-controls={showSuggestions ? suggestionsId : undefined}
+              aria-activedescendant={showSuggestions && suggestions[highlighted] ? suggestionsId + '-' + suggestions[highlighted].book.id : undefined}
+              autoComplete="off"
+              onFocus={() => setSuggesting(true)}
+              onBlur={dismissSuggestions}
+              onKeyDown={event => {
+                if (event.nativeEvent.isComposing) return;
+                if (event.key === 'Escape' || event.key === 'Tab') {
+                  dismissSuggestions();
+                } else if (searchQuery.trim() && (event.key === 'ArrowDown' || event.key === 'ArrowUp')) {
+                  event.preventDefault();
+                  setSuggesting(true);
+                  const size = suggestions.length;
+                  if (size) setHighlighted(i => event.key === 'ArrowDown' ? (i + 1) % size : (i <= 0 ? size - 1 : i - 1));
+                } else if (event.key === 'Enter' && showSuggestions && suggestions[highlighted]) {
+                  event.preventDefault();
+                  event.stopPropagation();
+                  selectSuggestion(suggestions[highlighted].book.id);
+                }
+              }}
               value={searchQuery}
               onChange={(e) => {
                 setSearchQuery(e.target.value);
+                setHighlighted(-1);
+                setSuggesting(true);
                 resetShelfPosition();
               }}
               placeholder={`Search ${allBooks.length} CS & programming books...`}
@@ -634,6 +679,11 @@ export const BooksPage: React.FC = () => {
                 fontFamily: "'Inter', sans-serif",
               }}
             />
+            <span className="sr-only" role="status">
+              {showSuggestions && (suggestions.length ? `${suggestions.length} suggestions available. Use the arrow keys to choose.` : 'No books matched')}
+            </span>
+            {showSuggestions && <BooksSearchSuggestions suggestions={suggestions} highlighted={highlighted}
+              anchor={searchField} onSelect={selectSuggestion} onDismiss={dismissSuggestions} />}
             {searchQuery && (
               <button
                 type="button"

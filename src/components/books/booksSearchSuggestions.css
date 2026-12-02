@@ -1,0 +1,16 @@
+.books-suggestions {
+  position: fixed; z-index: 110; overflow-y: auto; overscroll-behavior: contain;
+  touch-action: pan-y; margin: 0; padding: 0; list-style: none;
+  border: 1px solid var(--border); border-radius: 6px;
+  background: var(--bg-secondary); color: var(--text-primary);
+  box-shadow: 0 8px 24px rgb(0 0 0 / .18);
+}
+.books-suggestions li {
+  min-height: 44px; display: flex; align-items: center; justify-content: space-between;
+  gap: 12px; padding: 8px 12px; font: 13px/1.4 'Inter', sans-serif; cursor: pointer;
+}
+.books-suggestions li span { overflow-wrap: anywhere; }
+.books-suggestions li small { color: var(--text-secondary); font-size: 11px; }
+.books-suggestions li strong { font-weight: 700; color: var(--accent); }
+.books-suggestions li[aria-selected="true"], .books-suggestions li:not([aria-disabled]):hover { background: var(--bg-tertiary); }
+.books-suggestions li[aria-disabled] { cursor: default; }
