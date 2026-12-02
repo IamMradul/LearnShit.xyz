@@ -1,10 +1,11 @@
 import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
-import { ArrowLeft, ArrowRight, BookOpen, Download, Play, Search, X } from 'lucide-react';
+import { ArrowLeft, ArrowRight, ChevronLeft, BookOpen, Download, Play, Search, X } from 'lucide-react';
 import { ALGORITHM_PRESETS } from '../../engine/presets';
 import { useEditorStore } from '../../store/editorStore';
 import { useTraceStore } from '../../store/traceStore';
 import { useUIStore } from '../../store/uiStore';
-import { navigate } from '../../utils/router';
+import { leaveBook, openBook, prepareDirectBook } from './bookNavigation';
+import { navigate, useRouter } from '../../utils/router';
 import {
   BOOK_CATEGORIES,
   REPO_BASE_URL,
@@ -271,8 +272,12 @@ export const BooksPage: React.FC = () => {
   const [selectedCategory, setSelectedCategory] = useState<BookCategory>('All');
   const [searchQuery, setSearchQuery] = useState('');
   const [centerSlot, setCenterSlot] = useState<number>(0);
-  const [openedBook, setOpenedBook] = useState<CSBook | null>(null);
-  const [readingBook, setReadingBook] = useState<CSBook | null>(null);
+  const { search } = useRouter();
+  const params = new URLSearchParams(search);
+  const bookId = params.get('book');
+  const openedBook = allBooks.find(book => book.id === bookId) ?? null;
+  const readingBook = params.has('read') ? openedBook : null;
+  useEffect(() => { prepareDirectBook(); }, [search]);
   const [isMobile, setIsMobile] = useState<boolean>(false);
   const [cursorMode, setCursorMode] = useState<'none' | 'spine' | 'cover'>('none');
 
@@ -322,15 +327,24 @@ export const BooksPage: React.FC = () => {
     physRef.current.bookCount = count;
   }, [count]);
 
-  const resetShelfPosition = useCallback(() => {
+  const resetShelfPosition = useCallback((slot = 0) => {
     const p = physRef.current;
-    p.pos = 0;
-    p.target = 0;
-    p.turns = new Map([[0, 1]]);
+    p.pos = slot;
+    p.target = slot;
+    p.turns = new Map([[slot, 1]]);
     p.hovers = new Map();
-    p.lastCenterSlot = 0;
-    setCenterSlot(0);
+    p.lastCenterSlot = slot;
+    setCenterSlot(slot);
   }, []);
+
+  useEffect(() => {
+    if (!bookId || !filteredBooks.length) return;
+    const index = filteredBooks.findIndex(book => book.id === bookId);
+    if (index < 0) return;
+    const current = Math.round(physRef.current.target);
+    const slot = index + Math.round((current - index) / filteredBooks.length) * filteredBooks.length;
+    resetShelfPosition(slot);
+  }, [bookId, filteredBooks, resetShelfPosition]);
 
   useEffect(() => {
     const check = () => {
@@ -442,14 +456,14 @@ export const BooksPage: React.FC = () => {
   useEffect(() => {
     const onKeyDown = (e: KeyboardEvent) => {
       const target = e.target as HTMLElement | null;
-      if (target && (target.tagName === 'INPUT' || target.tagName === 'TEXTAREA')) {
-        return;
-      }
       if (readingBook) {
         return;
       }
       if (openedBook) {
-        if (e.key === 'Escape') setOpenedBook(null);
+        if (e.key === 'Escape' && !e.repeat) leaveBook(false);
+        return;
+      }
+      if (target && (target.tagName === 'INPUT' || target.tagName === 'TEXTAREA')) {
         return;
       }
       if (e.key === 'ArrowRight') {
@@ -459,7 +473,7 @@ export const BooksPage: React.FC = () => {
         e.preventDefault();
         stepBook(-1);
       } else if (e.key === 'Enter' && count > 0) {
-        setOpenedBook(filteredBooks[modIndex(Math.round(physRef.current.target), count)]);
+        openBook(filteredBooks[modIndex(Math.round(physRef.current.target), count)].id);
       }
     };
     window.addEventListener('keydown', onKeyDown);
@@ -480,7 +494,6 @@ export const BooksPage: React.FC = () => {
           resetTrace();
         }
       }
-      setOpenedBook(null);
       setCenterViewMode('ds');
       navigate('/visualizer');
     },
@@ -733,7 +746,7 @@ export const BooksPage: React.FC = () => {
                     onClick={(e) => {
                       e.stopPropagation();
                       if (isActiveSlot && Math.abs(physRef.current.pos - physRef.current.target) < 0.25) {
-                        setOpenedBook(book);
+                        openBook(book.id);
                       } else {
                         physRef.current.target = slotIdx;
                       }
@@ -763,7 +776,7 @@ export const BooksPage: React.FC = () => {
                         aria-label={`Open cover details for ${book.title}`}
                         onClick={(e) => {
                           e.stopPropagation();
-                          setOpenedBook(book);
+                          openBook(book.id);
                         }}
                         style={{
                           position: 'absolute',
@@ -1067,12 +1080,12 @@ export const BooksPage: React.FC = () => {
       )}
 
       {/* ── Full-Screen Book Cover Detail View (matching Screenshot 2) ── */}
-      {openedBook && (
+      {openedBook && !readingBook && (
         <div
           role="dialog"
           aria-modal="true"
           aria-label={openedBook.title}
-          onClick={() => setOpenedBook(null)}
+          onClick={() => leaveBook(true)}
           style={{
             position: 'fixed',
             top: 62,
@@ -1106,9 +1119,26 @@ export const BooksPage: React.FC = () => {
                 alignItems: 'center',
                 justifyContent: 'center',
                 position: 'relative',
-                marginBottom: 24,
+                marginBottom: 24, minHeight: 44, paddingInline: isMobile ? 48 : 80,
               }}
             >
+              <button
+                type="button"
+                aria-label="Back to library"
+                onClick={() => leaveBook(false)}
+                style={{
+                  position: 'absolute', left: 0, display: 'inline-flex', alignItems: 'center',
+                  justifyContent: 'center', gap: 6, padding: '6px 10px',
+                  minWidth: isMobile ? 44 : undefined, minHeight: isMobile ? 44 : undefined,
+                  border: `1px solid ${isLight ? 'rgba(16,18,22,0.22)' : 'rgba(247,245,239,0.22)'}`,
+                  background: 'transparent', color: ink, cursor: 'pointer',
+                  fontFamily: "'Inter Tight', sans-serif", fontSize: 10.5, fontWeight: 600,
+                  letterSpacing: '0.08em', textTransform: 'uppercase',
+                }}
+              >
+                <ChevronLeft size={13} />
+                {!isMobile && <span>Back</span>}
+              </button>
               <span
                 style={{
                   fontFamily: "'Inter Tight', sans-serif",
@@ -1123,13 +1153,13 @@ export const BooksPage: React.FC = () => {
               </span>
               <button
                 type="button"
-                aria-label="Back to library shelf"
-                onClick={() => setOpenedBook(null)}
+                aria-label="Close book and return to library"
+                onClick={() => leaveBook(true)}
                 style={{
                   position: 'absolute',
                   right: 0,
-                  width: 34,
-                  height: 34,
+                  width: isMobile ? 44 : 34,
+                  height: isMobile ? 44 : 34,
                   borderRadius: '50%',
                   border: `1px solid ${isLight ? 'rgba(16,18,22,0.22)' : 'rgba(247,245,239,0.22)'}`,
                   background: 'transparent',
@@ -1232,7 +1262,7 @@ export const BooksPage: React.FC = () => {
                 <div style={{ display: 'flex', gap: 10, flexWrap: 'wrap', alignItems: 'center' }}>
                   <button
                     type="button"
-                    onClick={() => setReadingBook(openedBook)}
+                    onClick={() => openBook(openedBook.id, true)}
                     style={{
                       display: 'inline-flex',
                       alignItems: 'center',
@@ -1320,7 +1350,8 @@ export const BooksPage: React.FC = () => {
         book={readingBook}
         isLight={isLight}
         isMobile={isMobile}
-        onClose={() => setReadingBook(null)}
+        onBack={() => leaveBook(false)}
+        onClose={() => leaveBook(true)}
       />
 
       <style>{`

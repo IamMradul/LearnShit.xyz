@@ -20,6 +20,7 @@ interface PdfReaderModalProps {
   book: CSBook | null;
   isLight: boolean;
   isMobile: boolean;
+  onBack: () => void;
   onClose: () => void;
 }
 
@@ -201,6 +202,7 @@ export const PdfReaderModal: React.FC<PdfReaderModalProps> = ({
   book,
   isLight,
   isMobile,
+  onBack,
   onClose,
 }) => {
   const modalRootRef = useRef<HTMLDivElement>(null);
@@ -477,16 +479,13 @@ export const PdfReaderModal: React.FC<PdfReaderModalProps> = ({
     if (!book) return;
     const onKeyDown = (e: KeyboardEvent) => {
       const target = e.target as HTMLElement | null;
-      if (target && (target.tagName === 'INPUT' || target.tagName === 'TEXTAREA')) return;
-
       if (e.key === 'Escape') {
         e.preventDefault();
-        if (document.fullscreenElement) {
-          document.exitFullscreen().catch(() => {});
-        } else {
-          onClose();
-        }
-      } else if (e.key === 'ArrowRight' || e.key === 'PageDown') {
+        if (!e.repeat) onBack();
+        return;
+      }
+      if (target && (target.tagName === 'INPUT' || target.tagName === 'TEXTAREA')) return;
+      if (e.key === 'ArrowRight' || e.key === 'PageDown') {
         e.preventDefault();
         goToPage(currentPage + 1);
       } else if (e.key === 'ArrowLeft' || e.key === 'PageUp') {
@@ -505,7 +504,7 @@ export const PdfReaderModal: React.FC<PdfReaderModalProps> = ({
     };
     window.addEventListener('keydown', onKeyDown);
     return () => window.removeEventListener('keydown', onKeyDown);
-  }, [book, currentPage, goToPage, handleZoomIn, handleZoomOut, onClose]);
+  }, [book, currentPage, goToPage, handleZoomIn, handleZoomOut, onBack]);
 
   if (!book) return null;
 
@@ -548,9 +547,10 @@ export const PdfReaderModal: React.FC<PdfReaderModalProps> = ({
         <div style={{ display: 'flex', alignItems: 'center', gap: 12, minWidth: 0, flex: 1 }}>
           <button
             type="button"
-            onClick={onClose}
-            aria-label="Close PDF reader"
+            onClick={onBack}
+            aria-label="Back"
             style={{
+              minWidth: isMobile ? 44 : undefined, minHeight: isMobile ? 44 : undefined, justifyContent: 'center',
               display: 'inline-flex',
               alignItems: 'center',
               gap: 6,
@@ -807,8 +807,9 @@ export const PdfReaderModal: React.FC<PdfReaderModalProps> = ({
           <button
             type="button"
             onClick={onClose}
-            aria-label="Close reader"
+            aria-label="Close reader and return to library"
             style={{
+              minWidth: isMobile ? 44 : undefined, minHeight: isMobile ? 44 : undefined,
               padding: '6px 8px',
               border: `1px solid ${hairline}`,
               background: 'transparent',
