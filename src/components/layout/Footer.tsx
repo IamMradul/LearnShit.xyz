@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { Mail, ExternalLink, ArrowUp, Heart } from 'lucide-react';
+import { Mail, ExternalLink } from 'lucide-react';
 import { navigate } from '../../utils/router';
 
 /* ─── GitHub Icon (Crisp inline SVG) ────────────────────────────────────────── */
@@ -78,10 +78,6 @@ export const Footer: React.FC<FooterProps> = ({ onOpenResources, onOpenDsa }) =>
     } else {
       setImgErrors((prev: Record<string, boolean>) => ({ ...prev, [handle]: true }));
     }
-  };
-
-  const scrollToTop = () => {
-    window.scrollTo({ top: 0, behavior: 'smooth' });
   };
 
   return (
@@ -192,8 +188,7 @@ export const Footer: React.FC<FooterProps> = ({ onOpenResources, onOpenDsa }) =>
                 maxWidth: 320,
               }}
             >
-              Interactive algorithm &amp; data structure visualizer. Step through code, inspect memory mutations,
-              and master computer science concepts locally in your browser.
+              A platform for visualizing data structure &amp; algorithms
             </p>
 
             {/* Official Email Pill */}
@@ -263,24 +258,6 @@ export const Footer: React.FC<FooterProps> = ({ onOpenResources, onOpenDsa }) =>
               style={{ display: 'flex', flexDirection: 'column', gap: 8 }}
             >
               <a
-                href="/visualizer"
-                onClick={(e) => {
-                  e.preventDefault();
-                  navigate('/visualizer');
-                }}
-                style={{
-                  fontFamily: "'Inter', sans-serif",
-                  fontSize: 12.5,
-                  color: 'var(--text-secondary)',
-                  textDecoration: 'none',
-                  transition: 'color 0.15s ease',
-                }}
-                onMouseEnter={(e) => (e.currentTarget.style.color = 'var(--text-primary)')}
-                onMouseLeave={(e) => (e.currentTarget.style.color = 'var(--text-secondary)')}
-              >
-                Code Visualizer
-              </a>
-              <a
                 href="/playgrounds"
                 onClick={(e) => {
                   e.preventDefault();
@@ -296,7 +273,44 @@ export const Footer: React.FC<FooterProps> = ({ onOpenResources, onOpenDsa }) =>
                 onMouseEnter={(e) => (e.currentTarget.style.color = 'var(--text-primary)')}
                 onMouseLeave={(e) => (e.currentTarget.style.color = 'var(--text-secondary)')}
               >
-                Algorithm Playgrounds
+                AlgoFactory
+              </a>
+              <a
+                href="/visualizer"
+                onClick={(e) => {
+                  e.preventDefault();
+                  navigate('/visualizer');
+                }}
+                style={{
+                  fontFamily: "'Inter', sans-serif",
+                  fontSize: 12.5,
+                  color: 'var(--text-secondary)',
+                  textDecoration: 'none',
+                  transition: 'color 0.15s ease',
+                }}
+                onMouseEnter={(e) => (e.currentTarget.style.color = 'var(--text-primary)')}
+                onMouseLeave={(e) => (e.currentTarget.style.color = 'var(--text-secondary)')}
+              >
+                Visualizer
+              </a>
+              <a
+                href="/resources?tab=sheets"
+                onClick={(e) => {
+                  e.preventDefault();
+                  if (onOpenResources) onOpenResources('sheets');
+                  else navigate('/resources?tab=sheets');
+                }}
+                style={{
+                  fontFamily: "'Inter', sans-serif",
+                  fontSize: 12.5,
+                  color: 'var(--text-secondary)',
+                  textDecoration: 'none',
+                  transition: 'color 0.15s ease',
+                }}
+                onMouseEnter={(e) => (e.currentTarget.style.color = 'var(--text-primary)')}
+                onMouseLeave={(e) => (e.currentTarget.style.color = 'var(--text-secondary)')}
+              >
+                DSA Sheet
               </a>
               <a
                 href="/cheatsheet"
@@ -318,25 +332,6 @@ export const Footer: React.FC<FooterProps> = ({ onOpenResources, onOpenDsa }) =>
                 Cheatsheet
               </a>
               <a
-                href="/resources?tab=sheets"
-                onClick={(e) => {
-                  e.preventDefault();
-                  if (onOpenResources) onOpenResources('sheets');
-                  else navigate('/resources?tab=sheets');
-                }}
-                style={{
-                  fontFamily: "'Inter', sans-serif",
-                  fontSize: 12.5,
-                  color: 'var(--text-secondary)',
-                  textDecoration: 'none',
-                  transition: 'color 0.15s ease',
-                }}
-                onMouseEnter={(e) => (e.currentTarget.style.color = 'var(--text-primary)')}
-                onMouseLeave={(e) => (e.currentTarget.style.color = 'var(--text-secondary)')}
-              >
-                Practice Problem Sheets
-              </a>
-              <a
                 href="/resources?tab=books"
                 onClick={(e) => {
                   e.preventDefault();
@@ -353,7 +348,7 @@ export const Footer: React.FC<FooterProps> = ({ onOpenResources, onOpenDsa }) =>
                 onMouseEnter={(e) => (e.currentTarget.style.color = 'var(--text-primary)')}
                 onMouseLeave={(e) => (e.currentTarget.style.color = 'var(--text-secondary)')}
               >
-                Curated Books
+                Library
               </a>
             </nav>
           </div>
@@ -686,16 +681,15 @@ export const Footer: React.FC<FooterProps> = ({ onOpenResources, onOpenDsa }) =>
           </div>
         </div>
 
-        {/* ── Bottom Sub-Row: Copyright, Badges & Back to Top ── */}
+        {/* ── Bottom Sub-Row: Copyright & Credits ── */}
         <div
           style={{
             paddingTop: 18,
             borderTop: '1px solid var(--border)',
             display: 'flex',
-            alignItems: 'center',
-            justifyContent: 'space-between',
-            flexWrap: 'wrap',
-            gap: 14,
+            flexDirection: 'column',
+            alignItems: 'flex-start',
+            gap: 4,
             fontFamily: "'Inter', sans-serif",
             fontSize: 11.5,
             color: 'var(--text-secondary)',
@@ -703,8 +697,10 @@ export const Footer: React.FC<FooterProps> = ({ onOpenResources, onOpenDsa }) =>
         >
           {/* Copyright notice */}
           <div>
-            &copy; {new Date().getFullYear()} <strong style={{ color: 'var(--text-primary)', fontWeight: 600 }}>LearnShit.xyz</strong>. Built with{' '}
-            <Heart size={11} style={{ display: 'inline', color: 'var(--accent, #D6523A)', verticalAlign: 'middle' }} />{' '}
+            &copy; {new Date().getFullYear()} <strong style={{ color: 'var(--text-primary)', fontWeight: 600 }}>LearnShit.xyz</strong>.
+          </div>
+          <div>
+            Built with <span style={{ color: 'var(--accent, #D6523A)' }}>♥</span>{' '}
             by{' '}
             <a
               href="https://github.com/IamMradul"
@@ -730,77 +726,6 @@ export const Footer: React.FC<FooterProps> = ({ onOpenResources, onOpenDsa }) =>
             .
           </div>
 
-          {/* Badges / Tech details */}
-          <div style={{ display: 'flex', alignItems: 'center', gap: 10, flexWrap: 'wrap' }}>
-            <span
-              style={{
-                fontFamily: "'JetBrains Mono', monospace",
-                fontSize: 10.5,
-                background: 'var(--border-subtle)',
-                padding: '2px 7px',
-                borderRadius: 4,
-                color: 'var(--text-secondary)',
-              }}
-            >
-              MIT License
-            </span>
-            <span
-              style={{
-                fontFamily: "'JetBrains Mono', monospace",
-                fontSize: 10.5,
-                background: 'var(--border-subtle)',
-                padding: '2px 7px',
-                borderRadius: 4,
-                color: 'var(--text-secondary)',
-              }}
-            >
-              Client Sandbox
-            </span>
-            <span
-              style={{
-                fontFamily: "'JetBrains Mono', monospace",
-                fontSize: 10.5,
-                background: 'var(--border-subtle)',
-                padding: '2px 7px',
-                borderRadius: 4,
-                color: 'var(--text-secondary)',
-              }}
-            >
-              Zero Telemetry
-            </span>
-
-            {/* Back to Top Button */}
-            <button
-              onClick={scrollToTop}
-              title="Back to Top"
-              style={{
-                display: 'inline-flex',
-                alignItems: 'center',
-                gap: 5,
-                padding: '4px 10px',
-                borderRadius: 6,
-                background: 'var(--bg-tertiary)',
-                border: '1px solid var(--border)',
-                color: 'var(--text-secondary)',
-                fontFamily: "'Inter', sans-serif",
-                fontSize: 11.5,
-                fontWeight: 500,
-                cursor: 'pointer',
-                transition: 'all 0.15s ease',
-              }}
-              onMouseEnter={(e) => {
-                e.currentTarget.style.borderColor = 'rgba(214, 82, 58, 0.5)';
-                e.currentTarget.style.color = 'var(--text-primary)';
-              }}
-              onMouseLeave={(e) => {
-                e.currentTarget.style.borderColor = 'var(--border)';
-                e.currentTarget.style.color = 'var(--text-secondary)';
-              }}
-            >
-              <span>Top</span>
-              <ArrowUp size={12} />
-            </button>
-          </div>
         </div>
       </div>
 
