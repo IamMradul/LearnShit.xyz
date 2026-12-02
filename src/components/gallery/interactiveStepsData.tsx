@@ -6,7 +6,7 @@ export interface InteractiveStep {
   render: () => React.ReactNode;
 }
 
-export function getInteractiveSteps(id: string, themeColor: string = 'var(--accent)'): InteractiveStep[] {
+export function getInteractiveSteps(id: string, themeColor: string = '#A8B4C4'): InteractiveStep[] {
   switch (id) {
     case 'array':
       return [
@@ -35,7 +35,7 @@ export function getInteractiveSteps(id: string, themeColor: string = 'var(--acce
               <g transform="translate(18, 38)">
                 {[2, 5, 1, 9].map((val, i) => (
                   <g key={i} transform={`translate(${i * 52}, 0)`}>
-                    <rect x="0" y="0" width="48" height="34" fill={i === 1 ? 'rgba(214,82,58,0.2)' : 'var(--bg-secondary)'} stroke={i === 1 ? 'var(--accent)' : 'var(--svg-edge)'} strokeWidth={i === 1 ? 2.5 : 1.5} rx="4" />
+                    <rect x="0" y="0" width="48" height="34" fill={i === 1 ? 'rgba(var(--accent-rgb),0.2)' : 'var(--bg-secondary)'} stroke={i === 1 ? 'var(--accent)' : 'var(--svg-edge)'} strokeWidth={i === 1 ? 2.5 : 1.5} rx="4" />
                     <text x="24" y="22" textAnchor="middle" fill={i === 1 ? 'var(--accent)' : 'var(--text-primary)'} fontSize="15" fontWeight="800" fontFamily="monospace">{val}</text>
                     <text x="24" y="50" textAnchor="middle" fill={i === 1 ? 'var(--accent)' : 'var(--text-secondary)'} fontSize="11" fontWeight="700" fontFamily="monospace">[{i}]</text>
                   </g>
@@ -243,7 +243,7 @@ export function getInteractiveSteps(id: string, themeColor: string = 'var(--acce
                 <rect x="0" y="0" width="36" height="26" fill="var(--bg-secondary)" stroke="var(--svg-edge)" strokeWidth="1.5" rx="4" />
                 <text x="18" y="17" fill="var(--text-secondary)" fontSize="11" textAnchor="middle" fontFamily="monospace">1</text>
                 <path d="M 36 13 L 66 13 L 66 43 L 76 43" fill="none" stroke="var(--svg-edge)" strokeWidth="2" />
-                <rect x="76" y="30" width="36" height="26" fill="rgba(214,82,58,0.2)" stroke="var(--accent)" strokeWidth="2" rx="4" />
+                <rect x="76" y="30" width="36" height="26" fill="rgba(var(--accent-rgb),0.2)" stroke="var(--accent)" strokeWidth="2" rx="4" />
                 <text x="94" y="47" fill="var(--accent)" fontSize="12" fontWeight="800" textAnchor="middle" fontFamily="monospace">2*</text>
                 <path d="M 112 43 L 142 43 L 142 73 L 152 73" fill="none" stroke="var(--svg-edge)" strokeWidth="2" />
                 <rect x="152" y="60" width="36" height="26" fill="var(--bg-secondary)" stroke="#38A169" strokeWidth="1.5" rx="4" />
@@ -354,7 +354,7 @@ export function getInteractiveSteps(id: string, themeColor: string = 'var(--acce
                 <g transform="translate(142, 8)">
                   {[0, 1, 2, 3, 4].map((idx) => (
                     <g key={idx} transform={`translate(0, ${idx * 17})`}>
-                      <rect x="0" y="0" width="44" height="14" fill={idx === 2 ? 'rgba(214,82,58,0.3)' : idx === 3 ? '#E5A93C' : 'var(--bg-secondary)'} stroke={idx === 3 ? '#E5A93C' : 'var(--svg-edge)'} strokeWidth="1.5" rx="2" />
+                      <rect x="0" y="0" width="44" height="14" fill={idx === 2 ? 'rgba(var(--accent-rgb),0.3)' : idx === 3 ? '#E5A93C' : 'var(--bg-secondary)'} stroke={idx === 3 ? '#E5A93C' : 'var(--svg-edge)'} strokeWidth="1.5" rx="2" />
                       <text x="22" y="11" fill="var(--text-primary)" fontSize="8" fontWeight="700" textAnchor="middle" fontFamily="monospace">{idx === 2 ? '12' : idx === 3 ? '22' : ''}</text>
                       <text x="-6" y="11" fill="var(--text-secondary)" fontSize="9" textAnchor="end" fontFamily="monospace">{idx}</text>
                     </g>

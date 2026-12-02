@@ -13,7 +13,7 @@ export const VisuAlgoCard: React.FC<VisuAlgoCardProps> = ({
   onOpenDetail,
   onQuickLoad,
 }) => {
-  const theme = item.themeColor || 'var(--accent)';
+  const theme = item.themeColor || '#A8B4C4';
 
   return (
     <div
@@ -32,7 +32,7 @@ export const VisuAlgoCard: React.FC<VisuAlgoCardProps> = ({
       onMouseEnter={(e) => {
         e.currentTarget.style.transform = 'translateY(-4px)';
         e.currentTarget.style.boxShadow = `0 12px 28px rgba(0, 0, 0, 0.22), 0 0 18px ${theme}22`;
-        e.currentTarget.style.borderColor = 'rgba(214, 82, 58, 0.5)';
+        e.currentTarget.style.borderColor = 'rgba(var(--accent-rgb), 0.5)';
       }}
       onMouseLeave={(e) => {
         e.currentTarget.style.transform = 'translateY(0)';
@@ -227,7 +227,7 @@ export const VisuAlgoCard: React.FC<VisuAlgoCardProps> = ({
             }}
             onMouseEnter={(e) => {
               e.currentTarget.style.background = 'var(--accent-hover)';
-              e.currentTarget.style.boxShadow = '0 0 14px rgba(214, 82, 58, 0.45)';
+              e.currentTarget.style.boxShadow = '0 0 14px rgba(var(--accent-rgb), 0.45)';
             }}
             onMouseLeave={(e) => {
               e.currentTarget.style.background = 'var(--accent)';

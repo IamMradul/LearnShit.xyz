@@ -13,6 +13,7 @@ import { useEditorStore } from '../../store/editorStore';
 import { useTraceStore } from '../../store/traceStore';
 import { useUIStore } from '../../store/uiStore';
 import { getAdapter } from '../../engine/adapters/AdapterRegistry';
+import { navigate } from '../../utils/router';
 import type { DSMutation, TraceStep } from '../../engine/TraceTypes';
 
 // ── Shared step engine for gallery modules ───────────────────────────────────
@@ -513,9 +514,10 @@ export const SortingGalleryModule: React.FC = () => {
     setCode(code);
     setInput(inputVal);
 
-    // Scroll smoothly to the visualizer canvas
-    const el = document.getElementById('ide-anchor');
+    // Scroll smoothly to the visualizer canvas or navigate
+    const el = document.getElementById('ide-anchor') || document.getElementById('playground-inline-visualizer');
     if (el) el.scrollIntoView({ behavior: 'smooth' });
+    else navigate('/visualizer');
 
     // Auto-trace and visualize
     setRunning(true);
@@ -742,8 +744,9 @@ print("Reversed:", arr)`;
 
     setCode(code);
     setInput('');
-    const el = document.getElementById('ide-anchor');
+    const el = document.getElementById('ide-anchor') || document.getElementById('playground-inline-visualizer');
     if (el) el.scrollIntoView({ behavior: 'smooth' });
+    else navigate('/visualizer');
 
     setRunning(true);
     setError(null);
@@ -832,7 +835,11 @@ const CATEGORIES = [
   'NP-Hard',
 ];
 
-export const GallerySection: React.FC = () => {
+export interface GallerySectionProps {
+  onVisualizeInPlace?: (item: VisuAlgoItem) => void;
+}
+
+export const GallerySection: React.FC<GallerySectionProps> = ({ onVisualizeInPlace }) => {
   const [search, setSearch] = useState('');
   const [activeCategory, setActiveCategory] = useState('All');
   const [selectedDetailItem, setSelectedDetailItem] = useState<{
@@ -841,7 +848,7 @@ export const GallerySection: React.FC = () => {
   } | null>(null);
 
   const { setCode, setInput, setLanguage, language } = useEditorStore();
-  const { setResult, setRunning, setError } = useTraceStore();
+  const { setResult, setStatus, setRunning, setError } = useTraceStore();
 
   const [loadingItemId, setLoadingItemId] = useState<string | null>(null);
 
@@ -862,16 +869,24 @@ export const GallerySection: React.FC = () => {
     useTraceStore.getState().setTraceSource('gallery');
     useUIStore.getState().setCenterViewMode('ds');
 
-    const visualizerEl =
-      document.getElementById('ide-anchor') ||
-      document.getElementById('visualizer') ||
-      document.getElementById('workspace');
-    if (visualizerEl) {
-      visualizerEl.scrollIntoView({ behavior: 'smooth' });
+    setRunning(true);
+    setError(null);
+    setLoadingItemId(item.id);
+
+    if (onVisualizeInPlace) {
+      onVisualizeInPlace(item);
+    } else {
+      const visualizerEl =
+        document.getElementById('ide-anchor') ||
+        document.getElementById('playground-inline-visualizer') ||
+        document.getElementById('visualizer');
+      if (visualizerEl) {
+        visualizerEl.scrollIntoView({ behavior: 'smooth' });
+      } else {
+        navigate('/visualizer');
+      }
     }
 
-    setRunning(true);
-    setLoadingItemId(item.id);
     try {
       const adapter = getAdapter(lang);
       const res = await adapter.trace({
@@ -883,6 +898,9 @@ export const GallerySection: React.FC = () => {
         language: lang,
       });
       setResult(res);
+      if (res.steps.length > 0) {
+        setStatus('playing');
+      }
     } catch (err) {
       setError(String(err));
     } finally {
@@ -1058,6 +1076,7 @@ export const GallerySection: React.FC = () => {
         <VisuAlgoDetailModal
           item={selectedDetailItem.item}
           mode={selectedDetailItem.mode}
+          onVisualizeInPlace={onVisualizeInPlace}
           onClose={() => setSelectedDetailItem(null)}
         />
       )}

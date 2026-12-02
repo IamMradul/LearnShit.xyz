@@ -1,9 +1,8 @@
-import React, { useEffect, useRef, useCallback } from 'react';
+import React, { useEffect, useCallback } from 'react';
 import { Navbar } from './components/layout/Navbar';
 import { MainLayout } from './components/layout/MainLayout';
-import { GallerySection } from './components/gallery/GallerySection';
 import { ResourcesSection, type ResourceTab } from './components/resources/ResourcesSection';
-import { HeroSection } from './components/landing/HeroSection';
+import { LearnShitHomePage } from './components/landing/LearnShitHomePage';
 import { Footer } from './components/layout/Footer';
 import { DsaHub } from './components/dsa/DsaHub';
 import { BooksPage } from './components/books/BooksPage';
@@ -21,7 +20,6 @@ import { useDocumentHead } from './seo/useDocumentHead';
 export default function App() {
   const { theme } = useUIStore();
   const { route, pathname, tab, hash } = useRouter();
-  const ideRef = useRef<HTMLDivElement>(null);
 
   // Sync SEO metadata and JSON-LD on route transitions
   useDocumentHead(route, pathname);
@@ -94,7 +92,7 @@ export default function App() {
           left: 8,
           zIndex: 9999,
           padding: '8px 16px',
-          background: 'var(--accent, #D6523A)',
+          background: 'var(--accent)',
           color: '#ffffff',
           fontWeight: 700,
           borderRadius: 6,
@@ -198,30 +196,8 @@ export default function App() {
 
       {route === 'home' && (
         <main id="main-content">
-          {/* ── Hero landing (100vh) ── */}
-          <HeroSection
-            onEnterApp={handleEnterApp}
-            onOpenResources={handleOpenResources}
-          />
-
-          {/* ── IDE workspace (100vh) ── */}
-          <section
-            ref={ideRef}
-            id="ide-anchor"
-            aria-label="Code Visualizer Editor"
-            style={{
-              height: '100vh',
-              flexShrink: 0,
-              background: 'var(--bg-primary)',
-            }}
-          >
-            <MainLayout />
-          </section>
-
-          {/* ── Algorithm gallery below ── */}
-          <section id="gallery-anchor" aria-label="Algorithm Gallery">
-            <GallerySection />
-          </section>
+          {/* ── Pure LearnShit Home Overview + Rotating Kernel Dial ── */}
+          <LearnShitHomePage />
 
           {/* ── Platform Footer & Contact ── */}
           <Footer onOpenResources={handleOpenResources} onOpenDsa={handleOpenDsa} />

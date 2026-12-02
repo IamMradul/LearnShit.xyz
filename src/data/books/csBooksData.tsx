@@ -31,14 +31,14 @@ export interface CSBook extends BookCatalogEntry {
 }
 
 const PALETTES: BookCardPalette[] = [
-  { coverBg: '#EDE5D2', coverInk: '#1A1B1E', accent: '#C9442E', secondary: '#1D4ED8', spineBg: '#EAE1CE', spineText: '#1A1B1E' },
+  { coverBg: '#EDE5D2', coverInk: '#1A1B1E', accent: '#3A4556', secondary: '#3D5A80', spineBg: '#EAE1CE', spineText: '#1A1B1E' },
   { coverBg: '#193B85', coverInk: '#EAE6DC', accent: '#F5EFE0', secondary: '#93C5FD', spineBg: '#183A84', spineText: '#EFEAE0' },
-  { coverBg: '#E6DDCB', coverInk: '#1A1815', accent: '#D6523A', secondary: '#1D4ED8', spineBg: '#E3D9C6', spineText: '#1A1815' },
-  { coverBg: '#232022', coverInk: '#F0ECE2', accent: '#E04F33', secondary: '#9CA3AF', spineBg: '#221F20', spineText: '#EFEBE0' },
-  { coverBg: '#23594D', coverInk: '#F3EFE4', accent: '#E8A848', secondary: '#D6523A', spineBg: '#215449', spineText: '#F2EDE2' },
-  { coverBg: '#E4DEC9', coverInk: '#1A1D22', accent: '#1D4ED8', secondary: '#D6523A', spineBg: '#E4DFC9', spineText: '#1A1D22' },
-  { coverBg: '#27292E', coverInk: '#EFECE3', accent: '#D6523A', secondary: '#9CA3AF', spineBg: '#25272C', spineText: '#ECE8DF' },
-  { coverBg: '#6B241A', coverInk: '#FAF3E6', accent: '#F7E7C4', secondary: '#D6523A', spineBg: '#6B241A', spineText: '#F5EDE0' },
+  { coverBg: '#E6DDCB', coverInk: '#1A1815', accent: '#A8B4C4', secondary: '#3D5A80', spineBg: '#E3D9C6', spineText: '#1A1815' },
+  { coverBg: '#232022', coverInk: '#F0ECE2', accent: '#A8B4C4', secondary: '#9CA3AF', spineBg: '#221F20', spineText: '#EFEBE0' },
+  { coverBg: '#23594D', coverInk: '#F3EFE4', accent: '#E8A848', secondary: '#A8B4C4', spineBg: '#215449', spineText: '#F2EDE2' },
+  { coverBg: '#E4DEC9', coverInk: '#1A1D22', accent: '#1D4ED8', secondary: '#A8B4C4', spineBg: '#E4DFC9', spineText: '#1A1D22' },
+  { coverBg: '#27292E', coverInk: '#EFECE3', accent: '#A8B4C4', secondary: '#9CA3AF', spineBg: '#25272C', spineText: '#ECE8DF' },
+  { coverBg: '#6B241A', coverInk: '#FAF3E6', accent: '#F7E7C4', secondary: '#A8B4C4', spineBg: '#6B241A', spineText: '#F5EDE0' },
 ];
 
 export function renderBookScene(

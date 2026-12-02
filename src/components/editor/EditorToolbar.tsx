@@ -10,6 +10,7 @@ import { getAdapter } from '../../engine/adapters/AdapterRegistry';
 import { detectDataStructures } from '../../engine/DSDetector';
 import type { SupportedLanguage } from '../../engine/TraceTypes';
 import { createShareUrl } from '../../utils/shareLink';
+import { navigate } from '../../utils/router';
 
 const LANGUAGES: { id: SupportedLanguage; label: string; phase: number }[] = [
   { id: 'python', label: 'Python', phase: 1 },
@@ -267,7 +268,9 @@ export const EditorToolbar: React.FC = () => {
       <button
         className="btn"
         onClick={() => {
-          document.getElementById('gallery-anchor')?.scrollIntoView({ behavior: 'smooth' });
+          const el = document.getElementById('gallery-anchor');
+          if (el) el.scrollIntoView({ behavior: 'smooth' });
+          else navigate('/playgrounds');
         }}
         id="gallery-scroll-btn"
         style={{

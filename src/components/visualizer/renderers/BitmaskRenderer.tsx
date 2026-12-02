@@ -100,8 +100,8 @@ export const BitmaskRenderer: React.FC<BitmaskRendererProps> = ({
               width: 28,
               height: 28,
               borderRadius: 8,
-              background: 'rgba(214, 82, 58, 0.15)',
-              border: '1px solid rgba(214, 82, 58, 0.4)',
+              background: 'rgba(var(--accent-rgb), 0.15)',
+              border: '1px solid rgba(var(--accent-rgb), 0.4)',
               display: 'flex',
               alignItems: 'center',
               justifyContent: 'center',
@@ -188,7 +188,7 @@ export const BitmaskRenderer: React.FC<BitmaskRendererProps> = ({
                 padding: '12px 6px',
                 borderRadius: 10,
                 background: bit.isSet
-                  ? 'linear-gradient(180deg, rgba(214, 82, 58, 0.2) 0%, rgba(214, 82, 58, 0.06) 100%)'
+                  ? 'linear-gradient(180deg, rgba(var(--accent-rgb), 0.2) 0%, rgba(var(--accent-rgb), 0.06) 100%)'
                   : 'var(--border-subtle)',
                 border: bit.isTesting
                   ? `2px solid ${accentAmber}`
@@ -198,7 +198,7 @@ export const BitmaskRenderer: React.FC<BitmaskRendererProps> = ({
                 boxShadow: bit.isTesting
                   ? '0 0 14px rgba(229, 169, 60, 0.35)'
                   : bit.isSet
-                  ? '0 0 10px rgba(214, 82, 58, 0.2)'
+                  ? '0 0 10px rgba(var(--accent-rgb), 0.2)'
                   : 'none',
                 transition: 'all 0.18s ease',
                 position: 'relative',
@@ -317,8 +317,8 @@ export const BitmaskRenderer: React.FC<BitmaskRendererProps> = ({
               display: 'inline-flex',
               alignItems: 'center',
               gap: 6,
-              background: 'rgba(214, 82, 58, 0.15)',
-              border: '1px solid rgba(214, 82, 58, 0.4)',
+              background: 'rgba(var(--accent-rgb), 0.15)',
+              border: '1px solid rgba(var(--accent-rgb), 0.4)',
               padding: '4px 12px',
               borderRadius: 16,
               fontFamily: "'JetBrains Mono', monospace",

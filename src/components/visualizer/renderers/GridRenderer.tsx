@@ -108,7 +108,7 @@ export const GridRenderer: React.FC<GridRendererProps> = ({
                   alignItems: 'center',
                   justifyContent: 'center',
                   background: isExactMatch
-                    ? 'rgba(214, 82, 58, 0.24)'
+                    ? 'rgba(var(--accent-rgb), 0.24)'
                     : isRowMatch || isColMatch
                     ? isLight ? 'rgba(37, 99, 235, 0.12)' : 'rgba(88, 166, 255, 0.12)'
                     : 'var(--border-subtle)',

@@ -2,6 +2,7 @@ import React from 'react';
 import { Breadcrumbs } from '../seo/Breadcrumbs';
 import { Cpu, ShieldCheck, Code2, Globe, Heart, ExternalLink, Terminal } from 'lucide-react';
 import { AUTHOR_NAME_PLACEHOLDER } from '../../seo/seoConfig';
+import { navigate } from '../../utils/router';
 
 export const AboutPage: React.FC = () => {
   return (
@@ -190,13 +191,17 @@ export const AboutPage: React.FC = () => {
               </a>
               <a
                 href="/visualizer"
+                onClick={(e) => {
+                  e.preventDefault();
+                  navigate('/visualizer');
+                }}
                 style={{
                   display: 'inline-flex',
                   alignItems: 'center',
                   gap: 8,
                   padding: '10px 18px',
                   borderRadius: 8,
-                  background: 'var(--accent, #D6523A)',
+                  background: 'var(--accent)',
                   color: '#FFFFFF',
                   fontFamily: "'Inter', sans-serif",
                   fontSize: 13,

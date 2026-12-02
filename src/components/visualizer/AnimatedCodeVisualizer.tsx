@@ -67,7 +67,7 @@ function tokenizeCode(text: string, _lang: string, isLight: boolean): React.Reac
       tokens.push(<span key={key} style={{ color: isLight ? '#0550ae' : '#79c0ff' }}>{part}</span>);
     } else if (keywords.has(part)) {
       tokens.push(
-        <span key={key} style={{ color: isLight ? '#cf222e' : '#ff7b72', fontWeight: 600 }}>
+        <span key={key} style={{ color: isLight ? '#cf222e' : 'var(--accent)', fontWeight: 600 }}>
           {part}
         </span>,
       );
@@ -282,7 +282,7 @@ export const AnimatedCodeVisualizer: React.FC<AnimatedCodeVisualizerProps> = ({
 
   if (lines.length === 0) return null;
 
-  const badgeColor = platformInfo.badgeColor || '#D6523A';
+  const badgeColor = platformInfo.badgeColor || '#A8B4C4';
   const isCenterMode = layoutMode === 'center';
   const isSplitMode = layoutMode === 'split';
 
@@ -459,11 +459,11 @@ export const AnimatedCodeVisualizer: React.FC<AnimatedCodeVisualizerProps> = ({
                 alignItems: 'center',
                 gap: 8,
                 padding: '5px 18px',
-                background: 'rgba(214, 82, 58, 0.12)',
-                borderBottom: '1px solid rgba(214, 82, 58, 0.25)',
+                background: 'rgba(var(--accent-rgb), 0.12)',
+                borderBottom: '1px solid rgba(var(--accent-rgb), 0.25)',
                 fontSize: 11,
                 fontFamily: "'JetBrains Mono', monospace",
-                color: isLight ? '#b91c1c' : '#ff7b72',
+                color: isLight ? '#b91c1c' : 'var(--accent)',
                 whiteSpace: 'nowrap',
                 overflow: 'hidden',
                 textOverflow: 'ellipsis',
@@ -572,13 +572,13 @@ export const AnimatedCodeVisualizer: React.FC<AnimatedCodeVisualizerProps> = ({
                           borderRadius: 3,
                           background:
                             execCount > 10
-                              ? 'rgba(214, 82, 58, 0.22)'
+                              ? 'rgba(var(--accent-rgb), 0.22)'
                               : 'rgba(88, 166, 255, 0.18)',
                           color:
                             execCount > 10
                               ? isLight
                                 ? '#b91c1c'
-                                : '#ff7b72'
+                                : 'var(--accent)'
                               : isLight
                                 ? '#0550ae'
                                 : '#79c0ff',

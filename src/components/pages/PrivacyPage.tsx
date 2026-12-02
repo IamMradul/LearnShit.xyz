@@ -159,7 +159,7 @@ export const PrivacyPage: React.FC = () => {
                 color: 'var(--text-secondary)',
               }}
             >
-              LearnShit uses standard browser <code style={{ color: '#D6523A' }}>localStorage</code> exclusively to preserve your
+              LearnShit uses standard browser <code style={{ color: 'var(--accent)' }}>localStorage</code> exclusively to preserve your
               editor settings (theme choice, selected programming language, and active layout tabs) across page refreshes.
               This data remains strictly on your local device and can be cleared at any time via your browser settings.
             </p>
@@ -188,7 +188,7 @@ export const PrivacyPage: React.FC = () => {
               }}
             >
               If you have any questions or security disclosures regarding this policy, please open a discussion on our GitHub repository
-              or email the maintainers at <a href="mailto:learnshit.xyz@gmail.com" style={{ color: '#D6523A' }}>learnshit.xyz@gmail.com</a>.
+              or email the maintainers at <a href="mailto:learnshit.xyz@gmail.com" style={{ color: 'var(--accent)' }}>learnshit.xyz@gmail.com</a>.
             </p>
           </section>
         </article>

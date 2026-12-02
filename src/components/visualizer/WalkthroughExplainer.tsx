@@ -89,7 +89,7 @@ export const WalkthroughExplainer: React.FC = () => {
         }}
       >
         <div style={{ display: 'flex', alignItems: 'center', gap: 8, minWidth: 0, flex: 1 }}>
-          <Sparkles size={14} style={{ color: '#D6523A', flexShrink: 0 }} />
+          <Sparkles size={14} style={{ color: 'var(--accent)', flexShrink: 0 }} />
           <span
             style={{
               fontFamily: "'Inter', sans-serif",
@@ -116,9 +116,9 @@ export const WalkthroughExplainer: React.FC = () => {
               gap: 5,
               padding: '4px 8px',
               borderRadius: 6,
-              background: isAudioEnabled ? 'rgba(214, 82, 58, 0.2)' : 'var(--bg-tertiary)',
-              border: `1px solid ${isAudioEnabled ? 'rgba(214, 82, 58, 0.4)' : 'var(--border)'}`,
-              color: isAudioEnabled ? '#D6523A' : 'var(--text-secondary)',
+              background: isAudioEnabled ? 'rgba(var(--accent-rgb), 0.2)' : 'var(--bg-tertiary)',
+              border: `1px solid ${isAudioEnabled ? 'rgba(var(--accent-rgb), 0.4)' : 'var(--border)'}`,
+              color: isAudioEnabled ? 'var(--accent)' : 'var(--text-secondary)',
               fontSize: 11,
               cursor: 'pointer',
             }}

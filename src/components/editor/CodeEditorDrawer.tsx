@@ -272,7 +272,7 @@ export const CodeEditorDrawer: React.FC = () => {
         <div
           style={{
             padding: '8px 14px',
-            background: 'rgba(214, 82, 58, 0.15)',
+            background: 'rgba(var(--accent-rgb), 0.15)',
             borderTop: '1px solid var(--accent)',
             color: '#FF6B6B',
             fontSize: 11,
@@ -367,7 +367,7 @@ export const CodeEditorDrawer: React.FC = () => {
                 <span
                   style={{
                     fontSize: 9.5,
-                    background: 'rgba(214, 82, 58, 0.22)',
+                    background: 'rgba(var(--accent-rgb), 0.22)',
                     border: '1px solid var(--accent)',
                     color: 'var(--accent)',
                     padding: '2px 8px',
@@ -399,10 +399,10 @@ export const CodeEditorDrawer: React.FC = () => {
                 width: '100%',
                 height: 64,
                 background: inputHighlighted
-                  ? 'rgba(214, 82, 58, 0.06)'
+                  ? 'rgba(var(--accent-rgb), 0.06)'
                   : 'var(--bg-tertiary)',
                 border: inputHighlighted
-                  ? '1px solid rgba(214, 82, 58, 0.65)'
+                  ? '1px solid rgba(var(--accent-rgb), 0.65)'
                   : '1px solid var(--border)',
                 borderRadius: 6,
                 color: 'var(--text-primary)',
@@ -413,7 +413,7 @@ export const CodeEditorDrawer: React.FC = () => {
                 resize: 'none',
                 transition: 'background 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease',
                 boxShadow: inputHighlighted
-                  ? '0 0 0 3px rgba(214, 82, 58, 0.18)'
+                  ? '0 0 0 3px rgba(var(--accent-rgb), 0.18)'
                   : 'none',
               }}
             />
@@ -426,9 +426,9 @@ export const CodeEditorDrawer: React.FC = () => {
                 margin: '0 14px 8px',
                 padding: '6px 10px',
                 borderRadius: 6,
-                background: 'rgba(214, 82, 58, 0.15)',
-                border: '1px solid rgba(214, 82, 58, 0.35)',
-                color: '#ff7b72',
+                background: 'rgba(var(--accent-rgb), 0.15)',
+                border: '1px solid rgba(var(--accent-rgb), 0.35)',
+                color: 'var(--accent)',
                 fontSize: 11,
                 fontFamily: "'JetBrains Mono', monospace",
                 display: 'flex',
@@ -550,10 +550,10 @@ export const CodeEditorDrawer: React.FC = () => {
             gap: 10,
             padding: '10px 18px',
             background: 'var(--bg-elevated)',
-            border: '1px solid rgba(214, 82, 58, 0.55)',
+            border: '1px solid rgba(var(--accent-rgb), 0.55)',
             borderLeft: '3px solid var(--accent)',
             borderRadius: 10,
-            boxShadow: '0 8px 32px rgba(0,0,0,0.28), 0 0 0 1px rgba(214,82,58,0.14)',
+            boxShadow: '0 8px 32px rgba(0,0,0,0.28), 0 0 0 1px rgba(var(--accent-rgb),0.14)',
             backdropFilter: 'blur(14px)',
             WebkitBackdropFilter: 'blur(14px)',
             cursor: 'pointer',
@@ -567,8 +567,8 @@ export const CodeEditorDrawer: React.FC = () => {
               width: 30,
               height: 30,
               borderRadius: 8,
-              background: 'rgba(214, 82, 58, 0.15)',
-              border: '1px solid rgba(214, 82, 58, 0.35)',
+              background: 'rgba(var(--accent-rgb), 0.15)',
+              border: '1px solid rgba(var(--accent-rgb), 0.35)',
               display: 'flex',
               alignItems: 'center',
               justifyContent: 'center',
@@ -612,7 +612,7 @@ export const CodeEditorDrawer: React.FC = () => {
               right: 0,
               height: 2,
               borderRadius: '0 0 10px 10px',
-              background: 'rgba(214, 82, 58, 0.25)',
+              background: 'rgba(var(--accent-rgb), 0.25)',
               overflow: 'hidden',
             }}
           >

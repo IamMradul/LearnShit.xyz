@@ -5,7 +5,6 @@ import {
   Play,
   Menu,
   X,
-  ExternalLink,
   ChevronRight,
   FileText,
   Cpu,
@@ -16,25 +15,6 @@ import {
 import type { ResourceTab } from '../resources/ResourcesSection';
 import { navigate } from '../../utils/router';
 import { useUIStore } from '../../store/uiStore';
-
-/* ─── Crisp Inline GitHub SVG ────────────────────────────────────────────────── */
-function GithubIcon({ size = 16, color = 'currentColor' }: { size?: number; color?: string }) {
-  return (
-    <svg
-      width={size}
-      height={size}
-      viewBox="0 0 24 24"
-      fill="none"
-      stroke={color}
-      strokeWidth="2"
-      strokeLinecap="round"
-      strokeLinejoin="round"
-      aria-hidden="true"
-    >
-      <path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22" />
-    </svg>
-  );
-}
 
 export interface NavbarProps {
   onOpenVisualizer?: () => void;
@@ -67,32 +47,17 @@ export const Navbar: React.FC<NavbarProps> = ({
 }) => {
   const [scrolled, setScrolled] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
-  const [activeSection, setActiveSection] = useState<'home' | 'ide' | 'gallery'>('home');
   const { theme, toggleTheme } = useUIStore();
   const isLight = theme === 'light';
 
   useEffect(() => {
     const handleScroll = () => {
       setScrolled(window.scrollY > 15);
-
-      if (isResourcesView) return;
-
-      const scrollY = window.scrollY;
-      const ideEl = document.getElementById('ide-anchor');
-      const galleryEl = document.getElementById('gallery-anchor');
-
-      if (galleryEl && scrollY >= galleryEl.offsetTop - 180) {
-        setActiveSection('gallery');
-      } else if (ideEl && scrollY >= ideEl.offsetTop - 180) {
-        setActiveSection('ide');
-      } else {
-        setActiveSection('home');
-      }
     };
 
     window.addEventListener('scroll', handleScroll, { passive: true });
     return () => window.removeEventListener('scroll', handleScroll);
-  }, [isResourcesView]);
+  }, []);
 
   const handleBrandClick = () => {
     setMobileMenuOpen(false);
@@ -108,8 +73,7 @@ export const Navbar: React.FC<NavbarProps> = ({
     if (onOpenVisualizer) {
       onOpenVisualizer();
     } else {
-      const el = document.getElementById('ide-anchor');
-      el?.scrollIntoView({ behavior: 'smooth' });
+      navigate('/visualizer');
     }
   };
 
@@ -118,8 +82,7 @@ export const Navbar: React.FC<NavbarProps> = ({
     if (onOpenPlaygrounds) {
       onOpenPlaygrounds();
     } else {
-      const el = document.getElementById('gallery-anchor');
-      el?.scrollIntoView({ behavior: 'smooth' });
+      navigate('/playgrounds');
     }
   };
 
@@ -128,8 +91,7 @@ export const Navbar: React.FC<NavbarProps> = ({
     if (onOpenResources) {
       onOpenResources(tab);
     } else {
-      const el = document.getElementById('resources-anchor');
-      el?.scrollIntoView({ behavior: 'smooth' });
+      navigate(`/resources?tab=${tab}`);
     }
   };
 
@@ -154,12 +116,8 @@ export const Navbar: React.FC<NavbarProps> = ({
   const isSheetsActive = isResourcesView && (currentResourceTab === 'sheets' || currentResourceTab === 'learnshit-sheet');
   const isDsaActive = isDsaView;
   const isBooksActive = isBooksView;
-  const isIdeActive =
-    isVisualizerView ||
-    (!isResourcesView && !isDsaView && !isBooksView && !isPlaygroundsView && activeSection === 'ide');
-  const isGalleryActive =
-    isPlaygroundsView ||
-    (!isResourcesView && !isDsaView && !isBooksView && !isVisualizerView && activeSection === 'gallery');
+  const isIdeActive = isVisualizerView;
+  const isGalleryActive = isPlaygroundsView;
 
   return (
     <>
@@ -173,28 +131,30 @@ export const Navbar: React.FC<NavbarProps> = ({
           zIndex: 100,
           background: isLight
             ? scrolled
-              ? 'rgba(247, 245, 239, 0.94)'
-              : 'rgba(247, 245, 239, 0.84)'
+              ? 'rgba(246, 247, 251, 0.78)'
+              : 'rgba(246, 247, 251, 0.6)'
             : scrolled
-              ? 'rgba(8, 10, 13, 0.92)'
-              : 'rgba(10, 11, 14, 0.78)',
-          backdropFilter: 'blur(16px)',
-          WebkitBackdropFilter: 'blur(16px)',
+              ? 'rgba(10, 11, 14, 0.62)'
+              : 'rgba(10, 11, 14, 0.34)',
+          backdropFilter: isLight ? 'blur(22px) saturate(165%)' : 'blur(22px) saturate(160%)',
+          WebkitBackdropFilter: isLight ? 'blur(22px) saturate(165%)' : 'blur(22px) saturate(160%)',
           borderBottom: `1px solid ${
             isLight
               ? scrolled
-                ? 'rgba(16, 18, 22, 0.14)'
-                : 'rgba(16, 18, 22, 0.08)'
+                ? 'rgba(15, 23, 42, 0.1)'
+                : 'rgba(255, 255, 255, 0.75)'
               : scrolled
-                ? 'rgba(247, 245, 239, 0.12)'
-                : 'rgba(247, 245, 239, 0.07)'
+                ? 'rgba(255, 255, 255, 0.14)'
+                : 'rgba(255, 255, 255, 0.08)'
           }`,
-          transition: 'background 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease',
+          transition: 'background 0.24s ease, border-color 0.24s ease, box-shadow 0.24s ease',
           boxShadow: scrolled
             ? isLight
-              ? '0 4px 20px rgba(0, 0, 0, 0.08)'
-              : '0 4px 20px rgba(0, 0, 0, 0.45)'
-            : 'none',
+              ? '0 8px 32px rgba(15, 23, 42, 0.06), inset 0 1px 0 rgba(255, 255, 255, 0.9)'
+              : '0 8px 32px rgba(0, 0, 0, 0.42), inset 0 1px 0 rgba(255, 255, 255, 0.1)'
+            : isLight
+              ? 'inset 0 1px 0 rgba(255, 255, 255, 0.8)'
+              : 'inset 0 1px 0 rgba(255, 255, 255, 0.08)',
         }}
       >
         {/* Subtle accent highlight line */}
@@ -206,7 +166,9 @@ export const Navbar: React.FC<NavbarProps> = ({
             transform: 'translateX(-50%)',
             width: '65%',
             height: '1px',
-            background: 'linear-gradient(90deg, transparent 0%, rgba(214, 82, 58, 0.5) 50%, transparent 100%)',
+            background: isLight
+              ? 'linear-gradient(90deg, transparent 0%, rgba(var(--accent-rgb), 0.28) 50%, transparent 100%)'
+              : 'linear-gradient(90deg, transparent 0%, rgba(var(--accent-rgb), 0.5) 50%, transparent 100%)',
             pointerEvents: 'none',
           }}
         />
@@ -250,13 +212,13 @@ export const Navbar: React.FC<NavbarProps> = ({
                 display: 'flex',
                 alignItems: 'center',
                 justifyContent: 'center',
-                boxShadow: '0 2px 10px rgba(214, 82, 58, 0.25)',
+                boxShadow: '0 2px 10px rgba(var(--accent-rgb), 0.25)',
                 overflow: 'hidden',
                 transition: 'transform 0.2s ease, border-color 0.2s ease',
               }}
               onMouseEnter={(e) => {
                 e.currentTarget.style.transform = 'scale(1.05)';
-                e.currentTarget.style.borderColor = 'rgba(214, 82, 58, 0.5)';
+                e.currentTarget.style.borderColor = 'rgba(var(--accent-rgb), 0.5)';
               }}
               onMouseLeave={(e) => {
                 e.currentTarget.style.transform = 'scale(1)';
@@ -283,7 +245,7 @@ export const Navbar: React.FC<NavbarProps> = ({
                   textTransform: 'uppercase',
                 }}
               >
-                LEARNSHIT<span style={{ color: 'var(--accent, #D6523A)' }}>.XYZ</span>
+                LEARNSHIT<span style={{ color: 'var(--accent)' }}>.XYZ</span>
               </span>
             </div>
           </a>
@@ -311,8 +273,8 @@ export const Navbar: React.FC<NavbarProps> = ({
                 gap: 7,
                 padding: '6px 13px',
                 borderRadius: 8,
-                background: isGalleryActive ? 'rgba(214, 82, 58, 0.14)' : 'transparent',
-                border: isGalleryActive ? '1px solid rgba(214, 82, 58, 0.35)' : '1px solid transparent',
+                background: isGalleryActive ? 'rgba(var(--accent-rgb), 0.14)' : 'transparent',
+                border: isGalleryActive ? '1px solid rgba(var(--accent-rgb), 0.35)' : '1px solid transparent',
                 color: isGalleryActive ? 'var(--text-primary)' : 'var(--text-secondary)',
                 fontFamily: "'Inter', sans-serif",
                 fontSize: 13,
@@ -334,7 +296,7 @@ export const Navbar: React.FC<NavbarProps> = ({
                 }
               }}
             >
-              <Layers size={15} style={{ color: isGalleryActive ? 'var(--accent, #D6523A)' : 'inherit' }} />
+              <Layers size={15} style={{ color: isGalleryActive ? 'var(--accent)' : 'inherit' }} />
               <span>AlgoFactory</span>
             </a>
 
@@ -351,8 +313,8 @@ export const Navbar: React.FC<NavbarProps> = ({
                 gap: 7,
                 padding: '6px 13px',
                 borderRadius: 8,
-                background: isIdeActive ? 'rgba(214, 82, 58, 0.14)' : 'transparent',
-                border: isIdeActive ? '1px solid rgba(214, 82, 58, 0.35)' : '1px solid transparent',
+                background: isIdeActive ? 'rgba(var(--accent-rgb), 0.14)' : 'transparent',
+                border: isIdeActive ? '1px solid rgba(var(--accent-rgb), 0.35)' : '1px solid transparent',
                 color: isIdeActive ? 'var(--text-primary)' : 'var(--text-secondary)',
                 fontFamily: "'Inter', sans-serif",
                 fontSize: 13,
@@ -374,7 +336,7 @@ export const Navbar: React.FC<NavbarProps> = ({
                 }
               }}
             >
-              <Code2 size={15} style={{ color: isIdeActive ? 'var(--accent, #D6523A)' : 'inherit' }} />
+              <Code2 size={15} style={{ color: isIdeActive ? 'var(--accent)' : 'inherit' }} />
               <span>Visualizer</span>
             </a>
 
@@ -392,8 +354,8 @@ export const Navbar: React.FC<NavbarProps> = ({
                 gap: 7,
                 padding: '6px 13px',
                 borderRadius: 8,
-                background: isSheetsActive ? 'rgba(214, 82, 58, 0.14)' : 'transparent',
-                border: isSheetsActive ? '1px solid rgba(214, 82, 58, 0.35)' : '1px solid transparent',
+                background: isSheetsActive ? 'rgba(var(--accent-rgb), 0.14)' : 'transparent',
+                border: isSheetsActive ? '1px solid rgba(var(--accent-rgb), 0.35)' : '1px solid transparent',
                 color: isSheetsActive ? 'var(--text-primary)' : 'var(--text-secondary)',
                 fontFamily: "'Inter', sans-serif",
                 fontSize: 13,
@@ -415,7 +377,7 @@ export const Navbar: React.FC<NavbarProps> = ({
                 }
               }}
             >
-              <FileText size={15} style={{ color: isSheetsActive ? 'var(--accent, #D6523A)' : 'inherit' }} />
+              <FileText size={15} style={{ color: isSheetsActive ? 'var(--accent)' : 'inherit' }} />
               <span>DSA Sheet</span>
             </a>
 
@@ -433,8 +395,8 @@ export const Navbar: React.FC<NavbarProps> = ({
                 gap: 7,
                 padding: '6px 13px',
                 borderRadius: 8,
-                background: isDsaActive ? 'rgba(214, 82, 58, 0.14)' : 'transparent',
-                border: isDsaActive ? '1px solid rgba(214, 82, 58, 0.35)' : '1px solid transparent',
+                background: isDsaActive ? 'rgba(var(--accent-rgb), 0.14)' : 'transparent',
+                border: isDsaActive ? '1px solid rgba(var(--accent-rgb), 0.35)' : '1px solid transparent',
                 color: isDsaActive ? 'var(--text-primary)' : 'var(--text-secondary)',
                 fontFamily: "'Inter', sans-serif",
                 fontSize: 13,
@@ -456,7 +418,7 @@ export const Navbar: React.FC<NavbarProps> = ({
                 }
               }}
             >
-              <Cpu size={15} style={{ color: isDsaActive ? 'var(--accent, #D6523A)' : 'inherit' }} />
+              <Cpu size={15} style={{ color: isDsaActive ? 'var(--accent)' : 'inherit' }} />
               <span>Cheatsheet</span>
             </a>
 
@@ -474,8 +436,8 @@ export const Navbar: React.FC<NavbarProps> = ({
                 gap: 7,
                 padding: '6px 13px',
                 borderRadius: 8,
-                background: isBooksActive ? 'rgba(214, 82, 58, 0.14)' : 'transparent',
-                border: isBooksActive ? '1px solid rgba(214, 82, 58, 0.35)' : '1px solid transparent',
+                background: isBooksActive ? 'rgba(var(--accent-rgb), 0.14)' : 'transparent',
+                border: isBooksActive ? '1px solid rgba(var(--accent-rgb), 0.35)' : '1px solid transparent',
                 color: isBooksActive ? 'var(--text-primary)' : 'var(--text-secondary)',
                 fontFamily: "'Inter', sans-serif",
                 fontSize: 13,
@@ -497,7 +459,7 @@ export const Navbar: React.FC<NavbarProps> = ({
                 }
               }}
             >
-              <BookOpen size={15} style={{ color: isBooksActive ? 'var(--accent, #D6523A)' : 'inherit' }} />
+              <BookOpen size={15} style={{ color: isBooksActive ? 'var(--accent)' : 'inherit' }} />
               <span>Library</span>
             </a>
           </nav>
@@ -523,10 +485,12 @@ export const Navbar: React.FC<NavbarProps> = ({
                 alignItems: 'center',
                 justifyContent: 'center',
                 gap: 6,
-                padding: '7px 11px',
-                borderRadius: 8,
-                background: isLight ? 'rgba(16, 18, 22, 0.06)' : '#12141a',
-                border: `1px solid ${isLight ? 'rgba(16, 18, 22, 0.14)' : 'rgba(247, 245, 239, 0.12)'}`,
+                padding: '7px 12px',
+                borderRadius: 999,
+                background: isLight ? 'rgba(255, 255, 255, 0.45)' : 'rgba(255, 255, 255, 0.06)',
+                backdropFilter: 'blur(12px)',
+                WebkitBackdropFilter: 'blur(12px)',
+                border: `1px solid ${isLight ? 'rgba(16, 18, 22, 0.14)' : 'rgba(255, 255, 255, 0.14)'}`,
                 color: 'var(--text-primary)',
                 fontFamily: "'Inter', sans-serif",
                 fontSize: 12.5,
@@ -535,52 +499,17 @@ export const Navbar: React.FC<NavbarProps> = ({
                 transition: 'all 0.18s ease',
               }}
               onMouseEnter={(e) => {
-                e.currentTarget.style.borderColor = 'rgba(214, 82, 58, 0.45)';
-                e.currentTarget.style.background = isLight ? 'rgba(16, 18, 22, 0.1)' : '#181b22';
+                e.currentTarget.style.borderColor = 'rgba(var(--accent-rgb), 0.5)';
+                e.currentTarget.style.background = isLight ? 'rgba(255, 255, 255, 0.72)' : 'rgba(255, 255, 255, 0.12)';
               }}
               onMouseLeave={(e) => {
-                e.currentTarget.style.borderColor = isLight ? 'rgba(16, 18, 22, 0.14)' : 'rgba(247, 245, 239, 0.12)';
-                e.currentTarget.style.background = isLight ? 'rgba(16, 18, 22, 0.06)' : '#12141a';
+                e.currentTarget.style.borderColor = isLight ? 'rgba(16, 18, 22, 0.14)' : 'rgba(255, 255, 255, 0.14)';
+                e.currentTarget.style.background = isLight ? 'rgba(255, 255, 255, 0.45)' : 'rgba(255, 255, 255, 0.06)';
               }}
             >
               {isLight ? <Moon size={15} /> : <Sun size={15} />}
               <span>{isLight ? 'Dark' : 'Light'}</span>
             </button>
-
-            {/* GitHub Repo Pill Button */}
-            <a
-              href="https://github.com/IamMradul/LearnShit.xyz"
-              target="_blank"
-              rel="noopener noreferrer"
-              title="Star LearnShit.xyz on GitHub"
-              style={{
-                display: 'inline-flex',
-                alignItems: 'center',
-                gap: 7,
-                padding: '7px 13px',
-                borderRadius: 8,
-                background: isLight ? 'rgba(16, 18, 22, 0.06)' : '#12141a',
-                border: `1px solid ${isLight ? 'rgba(16, 18, 22, 0.14)' : 'rgba(247, 245, 239, 0.12)'}`,
-                color: 'var(--text-primary)',
-                fontFamily: "'Inter', sans-serif",
-                fontSize: 12.5,
-                fontWeight: 600,
-                textDecoration: 'none',
-                transition: 'all 0.18s ease',
-              }}
-              onMouseEnter={(e) => {
-                e.currentTarget.style.borderColor = 'rgba(214, 82, 58, 0.45)';
-                e.currentTarget.style.background = isLight ? 'rgba(16, 18, 22, 0.1)' : '#181b22';
-              }}
-              onMouseLeave={(e) => {
-                e.currentTarget.style.borderColor = isLight ? 'rgba(16, 18, 22, 0.14)' : 'rgba(247, 245, 239, 0.12)';
-                e.currentTarget.style.background = isLight ? 'rgba(16, 18, 22, 0.06)' : '#12141a';
-              }}
-            >
-              <GithubIcon size={15} />
-              <span>GitHub</span>
-              <ExternalLink size={11} style={{ opacity: 0.55 }} />
-            </a>
           </div>
 
           {/* ── Mobile Controls (Theme + Hamburger) ── */}
@@ -668,7 +597,7 @@ export const Navbar: React.FC<NavbarProps> = ({
             }}
           >
             <div style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
-              <Layers size={16} color="var(--accent, #D6523A)" />
+              <Layers size={16} color="var(--accent)" />
               <span>AlgoFactory</span>
             </div>
             <ChevronRight size={14} style={{ opacity: 0.5 }} />
@@ -698,7 +627,7 @@ export const Navbar: React.FC<NavbarProps> = ({
             }}
           >
             <div style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
-              <Code2 size={16} color="var(--accent, #D6523A)" />
+              <Code2 size={16} color="var(--accent)" />
               <span>Visualizer (IDE)</span>
             </div>
             <ChevronRight size={14} style={{ opacity: 0.5 }} />
@@ -716,8 +645,8 @@ export const Navbar: React.FC<NavbarProps> = ({
               justifyContent: 'space-between',
               padding: '12px 16px',
               borderRadius: 8,
-              background: isSheetsActive ? 'rgba(214, 82, 58, 0.15)' : 'var(--bg-tertiary)',
-              border: isSheetsActive ? '1px solid rgba(214, 82, 58, 0.4)' : '1px solid var(--border)',
+              background: isSheetsActive ? 'rgba(var(--accent-rgb), 0.15)' : 'var(--bg-tertiary)',
+              border: isSheetsActive ? '1px solid rgba(var(--accent-rgb), 0.4)' : '1px solid var(--border)',
               color: 'var(--text-primary)',
               fontFamily: "'Inter', sans-serif",
               fontSize: 14,
@@ -728,7 +657,7 @@ export const Navbar: React.FC<NavbarProps> = ({
             }}
           >
             <div style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
-              <FileText size={16} color="var(--accent, #D6523A)" />
+              <FileText size={16} color="var(--accent)" />
               <span>DSA Sheet</span>
             </div>
             <ChevronRight size={14} style={{ opacity: 0.5 }} />
@@ -746,8 +675,8 @@ export const Navbar: React.FC<NavbarProps> = ({
               justifyContent: 'space-between',
               padding: '12px 16px',
               borderRadius: 8,
-              background: isDsaActive ? 'rgba(214, 82, 58, 0.15)' : 'var(--bg-tertiary)',
-              border: isDsaActive ? '1px solid rgba(214, 82, 58, 0.4)' : '1px solid var(--border)',
+              background: isDsaActive ? 'rgba(var(--accent-rgb), 0.15)' : 'var(--bg-tertiary)',
+              border: isDsaActive ? '1px solid rgba(var(--accent-rgb), 0.4)' : '1px solid var(--border)',
               color: 'var(--text-primary)',
               fontFamily: "'Inter', sans-serif",
               fontSize: 14,
@@ -758,7 +687,7 @@ export const Navbar: React.FC<NavbarProps> = ({
             }}
           >
             <div style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
-              <Cpu size={16} color="var(--accent, #D6523A)" />
+              <Cpu size={16} color="var(--accent)" />
               <span>Cheatsheet</span>
             </div>
             <ChevronRight size={14} style={{ opacity: 0.5 }} />
@@ -776,8 +705,8 @@ export const Navbar: React.FC<NavbarProps> = ({
               justifyContent: 'space-between',
               padding: '12px 16px',
               borderRadius: 8,
-              background: isBooksActive ? 'rgba(214, 82, 58, 0.15)' : 'var(--bg-tertiary)',
-              border: isBooksActive ? '1px solid rgba(214, 82, 58, 0.4)' : '1px solid var(--border)',
+              background: isBooksActive ? 'rgba(var(--accent-rgb), 0.15)' : 'var(--bg-tertiary)',
+              border: isBooksActive ? '1px solid rgba(var(--accent-rgb), 0.4)' : '1px solid var(--border)',
               color: 'var(--text-primary)',
               fontFamily: "'Inter', sans-serif",
               fontSize: 14,
@@ -788,7 +717,7 @@ export const Navbar: React.FC<NavbarProps> = ({
             }}
           >
             <div style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
-              <BookOpen size={16} color="var(--accent, #D6523A)" />
+              <BookOpen size={16} color="var(--accent)" />
               <span>Library</span>
             </div>
             <ChevronRight size={14} style={{ opacity: 0.5 }} />
@@ -807,7 +736,7 @@ export const Navbar: React.FC<NavbarProps> = ({
               gap: 8,
               padding: '12px 16px',
               borderRadius: 8,
-              background: 'var(--accent, #D6523A)',
+              background: 'var(--accent)',
               border: 'none',
               color: '#FFFFFF',
               fontFamily: "'Oswald', sans-serif",
@@ -817,7 +746,7 @@ export const Navbar: React.FC<NavbarProps> = ({
               textTransform: 'uppercase',
               textDecoration: 'none',
               cursor: 'pointer',
-              boxShadow: '0 4px 16px rgba(214, 82, 58, 0.4)',
+              boxShadow: '0 4px 16px rgba(var(--accent-rgb), 0.4)',
             }}
           >
             <Play size={14} fill="#FFFFFF" />

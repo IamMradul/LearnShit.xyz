@@ -228,7 +228,7 @@ export const TreeRenderer: React.FC<TreeRendererProps> = ({
       .attr('fill', (d) => {
         const h = d.data.highlight;
         if (!h) return isLight ? '#ECEAE3' : '#141720';
-        if (h === 'current') return '#D6523A';
+        if (h === 'current') return 'var(--accent)';
         if (h === 'visited') return isLight ? '#276749' : '#38A169';
         if (h === 'compare') return isLight ? '#C78D24' : '#E5A93C';
         return isLight ? '#6B46C1' : '#9F7AEA';

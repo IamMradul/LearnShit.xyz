@@ -65,15 +65,15 @@ function makeRandom() {
 
 const DARK_BAR_COLORS: Record<Bar['state'], string> = {
   default: 'rgba(247,245,239,0.13)',
-  compare: 'rgba(214,82,58,0.75)',
-  swap: 'rgba(214,82,58,1)',
+  compare: 'rgba(var(--accent-rgb),0.75)',
+  swap: 'rgba(var(--accent-rgb),1)',
   sorted: 'rgba(63,185,80,0.38)',
 };
 
 const LIGHT_BAR_COLORS: Record<Bar['state'], string> = {
   default: 'rgba(16, 18, 22, 0.11)',
-  compare: 'rgba(214, 82, 58, 0.58)',
-  swap: 'rgba(214, 82, 58, 0.88)',
+  compare: 'rgba(var(--accent-rgb), 0.58)',
+  swap: 'rgba(var(--accent-rgb), 0.88)',
   sorted: 'rgba(35, 122, 75, 0.30)',
 };
 
@@ -143,13 +143,13 @@ export function HeroAnimatedBG() {
 
         if (!isLight && (bar.state === 'compare' || bar.state === 'swap')) {
           ctx!.shadowBlur = 18;
-          ctx!.shadowColor = 'rgba(214,82,58,0.6)';
+          ctx!.shadowColor = 'rgba(var(--accent-rgb),0.6)';
         } else if (!isLight && bar.state === 'sorted') {
           ctx!.shadowBlur = 6;
           ctx!.shadowColor = 'rgba(63,185,80,0.3)';
         } else if (isLight && bar.state === 'swap') {
           ctx!.shadowBlur = 10 * dpr;
-          ctx!.shadowColor = 'rgba(214,82,58,0.28)';
+          ctx!.shadowColor = 'rgba(var(--accent-rgb),0.28)';
         } else {
           ctx!.shadowBlur = 0;
         }

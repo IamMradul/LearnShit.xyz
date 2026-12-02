@@ -61,7 +61,7 @@ function tokenizeCode(text: string): React.ReactNode[] {
       tokens.push(<span key={key} style={{ color: '#79c0ff' }}>{part}</span>);
     } else if (keywords.has(part)) {
       tokens.push(
-        <span key={key} style={{ color: '#ff7b72', fontWeight: 600 }}>
+        <span key={key} style={{ color: 'var(--accent)', fontWeight: 600 }}>
           {part}
         </span>,
       );
@@ -124,7 +124,7 @@ const CollapsibleValue: React.FC<CollapsibleValueProps> = ({
     return <span style={{ color: '#79c0ff' }}>{val}</span>;
   }
   if (typeof val === 'boolean') {
-    return <span style={{ color: '#ff7b72' }}>{String(val)}</span>;
+    return <span style={{ color: 'var(--accent)' }}>{String(val)}</span>;
   }
   if (typeof val === 'string') {
     return <span style={{ color: '#a5d6ff' }}>"{val}"</span>;
@@ -557,7 +557,7 @@ export const DebuggerTraceView: React.FC<DebuggerTraceViewProps> = ({
               fontFamily: "'JetBrains Mono', monospace",
               fontSize: 11,
               color: 'var(--accent)',
-              background: 'rgba(214, 82, 58, 0.15)',
+              background: 'rgba(var(--accent-rgb), 0.15)',
               padding: '3px 8px',
               borderRadius: 6,
               fontWeight: 700,
@@ -765,7 +765,7 @@ export const DebuggerTraceView: React.FC<DebuggerTraceViewProps> = ({
               key={sp.label}
               onClick={() => setSpeed(sp.ms)}
               style={{
-                background: speed === sp.ms ? 'rgba(214, 82, 58, 0.22)' : 'var(--border-subtle)',
+                background: speed === sp.ms ? 'rgba(var(--accent-rgb), 0.22)' : 'var(--border-subtle)',
                 border: speed === sp.ms ? '1px solid var(--accent)' : '1px solid rgba(247, 245, 239, 0.1)',
                 borderRadius: 4,
                 padding: '2px 6px',
@@ -787,10 +787,10 @@ export const DebuggerTraceView: React.FC<DebuggerTraceViewProps> = ({
         <div
           style={{
             padding: '6px 12px',
-            background: 'rgba(214, 82, 58, 0.15)',
-            border: '1px solid rgba(214, 82, 58, 0.35)',
+            background: 'rgba(var(--accent-rgb), 0.15)',
+            border: '1px solid rgba(var(--accent-rgb), 0.35)',
             borderRadius: 6,
-            color: '#ff7b72',
+            color: 'var(--accent)',
             fontSize: 11,
             fontFamily: "'JetBrains Mono', monospace",
             display: 'flex',
@@ -920,7 +920,7 @@ export const DebuggerTraceView: React.FC<DebuggerTraceViewProps> = ({
                     style={{
                       display: 'flex',
                       alignItems: 'center',
-                      background: isCurrent ? 'rgba(214, 82, 58, 0.22)' : 'transparent',
+                      background: isCurrent ? 'rgba(var(--accent-rgb), 0.22)' : 'transparent',
                       borderLeft: isCurrent ? '3px solid var(--accent)' : '3px solid transparent',
                       padding: '2px 6px',
                       borderRadius: 4,
@@ -1310,8 +1310,8 @@ export const DebuggerTraceView: React.FC<DebuggerTraceViewProps> = ({
                           justifyContent: 'space-between',
                           padding: '4px 8px',
                           borderRadius: 6,
-                          background: isTop ? 'rgba(214, 82, 58, 0.15)' : 'rgba(255, 255, 255, 0.03)',
-                          border: isTop ? '1px solid rgba(214, 82, 58, 0.35)' : '1px solid transparent',
+                          background: isTop ? 'rgba(var(--accent-rgb), 0.15)' : 'rgba(255, 255, 255, 0.03)',
+                          border: isTop ? '1px solid rgba(var(--accent-rgb), 0.35)' : '1px solid transparent',
                           fontFamily: "'JetBrains Mono', monospace",
                           fontSize: 10.5,
                         }}

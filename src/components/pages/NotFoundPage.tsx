@@ -1,6 +1,7 @@
 import React from 'react';
 import { Breadcrumbs } from '../seo/Breadcrumbs';
-import { Terminal, Home, BookOpen, Layers, ArrowLeft } from 'lucide-react';
+import { Terminal, Home, BookOpen, Layers } from 'lucide-react';
+import { navigate } from '../../utils/router';
 
 export const NotFoundPage: React.FC = () => {
   return (
@@ -30,7 +31,7 @@ export const NotFoundPage: React.FC = () => {
             fontSize: 'clamp(5rem, 15vw, 8rem)',
             fontWeight: 800,
             lineHeight: 1,
-            color: 'var(--accent, #D6523A)',
+            color: 'var(--accent)',
             letterSpacing: '-0.04em',
             marginBottom: 16,
           }}
@@ -76,6 +77,10 @@ export const NotFoundPage: React.FC = () => {
         >
           <a
             href="/"
+            onClick={(e) => {
+              e.preventDefault();
+              navigate('/');
+            }}
             style={{
               display: 'inline-flex',
               alignItems: 'center',
@@ -97,13 +102,17 @@ export const NotFoundPage: React.FC = () => {
 
           <a
             href="/visualizer"
+            onClick={(e) => {
+              e.preventDefault();
+              navigate('/visualizer');
+            }}
             style={{
               display: 'inline-flex',
               alignItems: 'center',
               gap: 8,
               padding: '10px 20px',
               borderRadius: 8,
-              background: 'var(--accent, #D6523A)',
+              background: 'var(--accent)',
               color: '#FFFFFF',
               fontFamily: "'Inter', sans-serif",
               fontSize: 14,
@@ -117,6 +126,10 @@ export const NotFoundPage: React.FC = () => {
 
           <a
             href="/playgrounds"
+            onClick={(e) => {
+              e.preventDefault();
+              navigate('/playgrounds');
+            }}
             style={{
               display: 'inline-flex',
               alignItems: 'center',
@@ -138,6 +151,10 @@ export const NotFoundPage: React.FC = () => {
 
           <a
             href="/cheatsheet"
+            onClick={(e) => {
+              e.preventDefault();
+              navigate('/cheatsheet');
+            }}
             style={{
               display: 'inline-flex',
               alignItems: 'center',

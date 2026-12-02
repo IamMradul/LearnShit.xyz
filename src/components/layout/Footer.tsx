@@ -45,7 +45,7 @@ const CREATORS: Creator[] = [
     localAvatar: '/avatars/mradul.jpg',
     remoteAvatar: 'https://avatars.githubusercontent.com/u/108190254?v=4',
     initials: 'MG',
-    fallbackBg: 'linear-gradient(135deg, #D6523A 0%, #FF7854 100%)',
+    fallbackBg: 'linear-gradient(135deg, var(--accent) 0%, var(--accent-hover) 100%)',
   },
   {
     name: 'Md Dilshan',
@@ -99,7 +99,7 @@ export const Footer: React.FC<FooterProps> = ({ onOpenResources, onOpenDsa }) =>
           transform: 'translateX(-50%)',
           width: '75%',
           height: '1px',
-          background: 'linear-gradient(90deg, transparent 0%, rgba(214, 82, 58, 0.45) 50%, transparent 100%)',
+          background: 'linear-gradient(90deg, transparent 0%, rgba(var(--accent-rgb), 0.45) 50%, transparent 100%)',
           pointerEvents: 'none',
         }}
       />
@@ -151,7 +151,7 @@ export const Footer: React.FC<FooterProps> = ({ onOpenResources, onOpenDsa }) =>
                   display: 'flex',
                   alignItems: 'center',
                   justifyContent: 'center',
-                  boxShadow: '0 3px 10px rgba(214, 82, 58, 0.22)',
+                  boxShadow: '0 3px 10px rgba(var(--accent-rgb), 0.22)',
                   overflow: 'hidden',
                   flexShrink: 0,
                 }}
@@ -174,7 +174,7 @@ export const Footer: React.FC<FooterProps> = ({ onOpenResources, onOpenDsa }) =>
                   textTransform: 'uppercase',
                 }}
               >
-                LEARNSHIT<span style={{ color: 'var(--accent, #D6523A)' }}>.XYZ</span>
+                LEARNSHIT<span style={{ color: 'var(--accent)' }}>.XYZ</span>
               </span>
             </a>
 
@@ -214,8 +214,8 @@ export const Footer: React.FC<FooterProps> = ({ onOpenResources, onOpenDsa }) =>
                   gap: 7,
                   padding: '6px 12px',
                   borderRadius: 7,
-                  background: 'rgba(214, 82, 58, 0.08)',
-                  border: '1px solid rgba(214, 82, 58, 0.24)',
+                  background: 'rgba(var(--accent-rgb), 0.08)',
+                  border: '1px solid rgba(var(--accent-rgb), 0.24)',
                   color: 'var(--text-primary)',
                   fontFamily: "'JetBrains Mono', monospace",
                   fontSize: 12,
@@ -225,15 +225,15 @@ export const Footer: React.FC<FooterProps> = ({ onOpenResources, onOpenDsa }) =>
                   transition: 'all 0.18s ease',
                 }}
                 onMouseEnter={(e) => {
-                  e.currentTarget.style.borderColor = 'rgba(214, 82, 58, 0.55)';
-                  e.currentTarget.style.background = 'rgba(214, 82, 58, 0.16)';
+                  e.currentTarget.style.borderColor = 'rgba(var(--accent-rgb), 0.55)';
+                  e.currentTarget.style.background = 'rgba(var(--accent-rgb), 0.16)';
                 }}
                 onMouseLeave={(e) => {
-                  e.currentTarget.style.borderColor = 'rgba(214, 82, 58, 0.24)';
-                  e.currentTarget.style.background = 'rgba(214, 82, 58, 0.08)';
+                  e.currentTarget.style.borderColor = 'rgba(var(--accent-rgb), 0.24)';
+                  e.currentTarget.style.background = 'rgba(var(--accent-rgb), 0.08)';
                 }}
               >
-                <Mail size={13} style={{ color: 'var(--accent, #D6523A)', flexShrink: 0 }} />
+                <Mail size={13} style={{ color: 'var(--accent)', flexShrink: 0 }} />
                 <span>{OFFICIAL_EMAIL}</span>
               </a>
             </div>
@@ -326,17 +326,16 @@ export const Footer: React.FC<FooterProps> = ({ onOpenResources, onOpenDsa }) =>
                   textDecoration: 'none',
                   transition: 'color 0.15s ease',
                 }}
-                onMouseEnter={(e) => (e.currentTarget.style.color = 'var(--accent, #D6523A)')}
+                onMouseEnter={(e) => (e.currentTarget.style.color = 'var(--accent)')}
                 onMouseLeave={(e) => (e.currentTarget.style.color = 'var(--text-secondary)')}
               >
                 Cheatsheet
               </a>
               <a
-                href="/resources?tab=books"
+                href="/books"
                 onClick={(e) => {
                   e.preventDefault();
-                  if (onOpenResources) onOpenResources('books');
-                  else navigate('/resources?tab=books');
+                  navigate('/books');
                 }}
                 style={{
                   fontFamily: "'Inter', sans-serif",
@@ -482,7 +481,7 @@ export const Footer: React.FC<FooterProps> = ({ onOpenResources, onOpenDsa }) =>
                       transition: 'all 0.18s ease',
                     }}
                     onMouseEnter={(e) => {
-                      e.currentTarget.style.borderColor = 'rgba(214, 82, 58, 0.4)';
+                      e.currentTarget.style.borderColor = 'rgba(var(--accent-rgb), 0.4)';
                       e.currentTarget.style.background = 'var(--bg-tertiary)';
                     }}
                     onMouseLeave={(e) => {
@@ -564,7 +563,7 @@ export const Footer: React.FC<FooterProps> = ({ onOpenResources, onOpenDsa }) =>
                             textDecoration: 'none',
                             transition: 'color 0.15s ease',
                           }}
-                          onMouseEnter={(e) => (e.currentTarget.style.color = 'var(--accent, #D6523A)')}
+                          onMouseEnter={(e) => (e.currentTarget.style.color = 'var(--accent)')}
                           onMouseLeave={(e) => (e.currentTarget.style.color = 'var(--text-primary)')}
                         >
                           {c.name}
@@ -601,8 +600,8 @@ export const Footer: React.FC<FooterProps> = ({ onOpenResources, onOpenDsa }) =>
                           transition: 'all 0.15s ease',
                         }}
                         onMouseEnter={(e) => {
-                          e.currentTarget.style.color = 'var(--accent, #D6523A)';
-                          e.currentTarget.style.background = 'rgba(214, 82, 58, 0.15)';
+                          e.currentTarget.style.color = 'var(--accent)';
+                          e.currentTarget.style.background = 'rgba(var(--accent-rgb), 0.15)';
                         }}
                         onMouseLeave={(e) => {
                           e.currentTarget.style.color = 'var(--text-secondary)';
@@ -627,8 +626,8 @@ export const Footer: React.FC<FooterProps> = ({ onOpenResources, onOpenDsa }) =>
                           transition: 'all 0.15s ease',
                         }}
                         onMouseEnter={(e) => {
-                          e.currentTarget.style.color = 'var(--accent, #D6523A)';
-                          e.currentTarget.style.background = 'rgba(214, 82, 58, 0.15)';
+                          e.currentTarget.style.color = 'var(--accent)';
+                          e.currentTarget.style.background = 'rgba(var(--accent-rgb), 0.15)';
                         }}
                         onMouseLeave={(e) => {
                           e.currentTarget.style.color = 'var(--text-secondary)';
@@ -666,7 +665,7 @@ export const Footer: React.FC<FooterProps> = ({ onOpenResources, onOpenDsa }) =>
                 marginTop: 2,
               }}
               onMouseEnter={(e) => {
-                e.currentTarget.style.borderColor = 'rgba(214, 82, 58, 0.5)';
+                e.currentTarget.style.borderColor = 'rgba(var(--accent-rgb), 0.5)';
                 e.currentTarget.style.background = 'var(--bg-tertiary)';
               }}
               onMouseLeave={(e) => {
@@ -700,14 +699,14 @@ export const Footer: React.FC<FooterProps> = ({ onOpenResources, onOpenDsa }) =>
             &copy; {new Date().getFullYear()} <strong style={{ color: 'var(--text-primary)', fontWeight: 600 }}>LearnShit.xyz</strong>.
           </div>
           <div>
-            Built with <span style={{ color: 'var(--accent, #D6523A)' }}>♥</span>{' '}
+            Built with <span style={{ color: 'var(--accent)' }}>♥</span>{' '}
             by{' '}
             <a
               href="https://github.com/IamMradul"
               target="_blank"
               rel="noopener noreferrer"
               style={{ color: 'var(--text-primary)', textDecoration: 'none', fontWeight: 600 }}
-              onMouseEnter={(e) => (e.currentTarget.style.color = 'var(--accent, #D6523A)')}
+              onMouseEnter={(e) => (e.currentTarget.style.color = 'var(--accent)')}
               onMouseLeave={(e) => (e.currentTarget.style.color = 'var(--text-primary)')}
             >
               Mradul
@@ -718,7 +717,7 @@ export const Footer: React.FC<FooterProps> = ({ onOpenResources, onOpenDsa }) =>
               target="_blank"
               rel="noopener noreferrer"
               style={{ color: 'var(--text-primary)', textDecoration: 'none', fontWeight: 600 }}
-              onMouseEnter={(e) => (e.currentTarget.style.color = 'var(--accent, #D6523A)')}
+              onMouseEnter={(e) => (e.currentTarget.style.color = 'var(--accent)')}
               onMouseLeave={(e) => (e.currentTarget.style.color = 'var(--text-primary)')}
             >
               Md Dilshan

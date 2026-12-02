@@ -368,7 +368,7 @@ export const GraphRenderer: React.FC<GraphRendererProps> = ({
       .attr('orient', 'auto')
       .append('path')
       .attr('d', 'M 0 1 L 9 5 L 0 9 z')
-      .attr('fill', '#D6523A');
+      .attr('fill', 'var(--accent)');
 
     // ── Render Edges ──────────────────────────────────────────────────────
     const edgesGroup = svg.append('g').attr('class', 'edges');
@@ -394,7 +394,7 @@ export const GraphRenderer: React.FC<GraphRendererProps> = ({
         .attr('y1', source.y)
         .attr('x2', target.x)
         .attr('y2', target.y)
-        .attr('stroke', isEdgeActive ? '#D6523A' : isLight ? 'rgba(16, 18, 22, 0.22)' : 'rgba(247, 245, 239, 0.22)')
+        .attr('stroke', isEdgeActive ? 'var(--accent)' : isLight ? 'rgba(16, 18, 22, 0.22)' : 'rgba(247, 245, 239, 0.22)')
         .attr('stroke-width', isEdgeActive ? 3 : 1.5)
         .attr('marker-end', edge.isDirected ? (isEdgeActive ? 'url(#graph-arrow-active)' : 'url(#graph-arrow)') : null);
 
@@ -414,8 +414,8 @@ export const GraphRenderer: React.FC<GraphRendererProps> = ({
           .attr('width', badgeW)
           .attr('height', 18)
           .attr('rx', 6)
-          .attr('fill', isEdgeActive ? 'rgba(214, 82, 58, 0.92)' : isLight ? '#ECEAE3' : 'rgba(16, 18, 22, 0.92)')
-          .attr('stroke', isEdgeActive ? '#D6523A' : isLight ? 'rgba(16, 18, 22, 0.22)' : 'rgba(247, 245, 239, 0.25)')
+          .attr('fill', isEdgeActive ? 'rgba(var(--accent-rgb), 0.92)' : isLight ? '#ECEAE3' : 'rgba(16, 18, 22, 0.92)')
+          .attr('stroke', isEdgeActive ? 'var(--accent)' : isLight ? 'rgba(16, 18, 22, 0.22)' : 'rgba(247, 245, 239, 0.25)')
           .attr('stroke-width', 1);
 
         badge
@@ -447,7 +447,7 @@ export const GraphRenderer: React.FC<GraphRendererProps> = ({
         g.append('circle')
           .attr('r', 27)
           .attr('fill', 'none')
-          .attr('stroke', 'rgba(214, 82, 58, 0.35)')
+          .attr('stroke', 'rgba(var(--accent-rgb), 0.35)')
           .attr('stroke-width', 6);
       }
 
@@ -457,7 +457,7 @@ export const GraphRenderer: React.FC<GraphRendererProps> = ({
         .attr(
           'fill',
           isActive
-            ? '#D6523A'
+            ? 'var(--accent)'
             : isVisited
             ? isLight ? 'rgba(39, 103, 73, 0.16)' : 'rgba(56, 161, 105, 0.25)'
             : isInQueue
@@ -508,7 +508,7 @@ export const GraphRenderer: React.FC<GraphRendererProps> = ({
           .attr('width', 48)
           .attr('height', 14)
           .attr('rx', 4)
-          .attr('fill', 'rgba(214, 82, 58, 0.95)');
+          .attr('fill', 'rgba(var(--accent-rgb), 0.95)');
         badge
           .append('text')
           .attr('x', 0)

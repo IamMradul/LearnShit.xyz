@@ -21,12 +21,12 @@ function AccentMark() {
         cx="26"
         cy="26"
         r="23"
-        stroke="#D6523A"
+        stroke="var(--accent)"
         strokeWidth="1.6"
         strokeDasharray="98.3 46.3"
         transform="rotate(2.5 26 26)"
       />
-      <g stroke="#D6523A" strokeWidth="1.6" strokeLinecap="round">
+      <g stroke="var(--accent)" strokeWidth="1.6" strokeLinecap="round">
         <circle cx="26.5" cy="26.1" r="2.3" />
         <path d="M28.9 27.6C31.6 29 32.9 31.2 31.8 33.3 30.7 35.4 27.2 36.1 24.2 35.1" />
       </g>
@@ -242,7 +242,7 @@ export function HeroSection({
         .card-badge {
           font-family: "'JetBrains Mono', monospace";
           font-size: 9px;
-          background: rgba(214, 82, 58, 0.14);
+          background: rgba(var(--accent-rgb), 0.14);
           color: var(--accent);
           padding: 2px 6px;
           border-radius: 4px;
@@ -314,7 +314,7 @@ export function HeroSection({
           gap: 10px;
           background: var(--accent);
           color: #FFFFFF;
-          border: 1px solid ${isLight ? 'rgba(214, 82, 58, 0.4)' : 'rgba(255, 255, 255, 0.2)'};
+          border: 1px solid ${isLight ? 'rgba(var(--accent-rgb), 0.4)' : 'rgba(255, 255, 255, 0.2)'};
           border-radius: 40px;
           padding: 13px 34px;
           font-family: 'Inter', sans-serif;
@@ -325,8 +325,8 @@ export function HeroSection({
           cursor: pointer;
           box-shadow: ${
             isLight
-              ? '0 10px 26px rgba(214, 82, 58, 0.28)'
-              : '0 8px 28px rgba(214, 82, 58, 0.4), inset 0 1px 0 rgba(255, 255, 255, 0.2)'
+              ? '0 10px 26px rgba(var(--accent-rgb), 0.28)'
+              : '0 8px 28px rgba(var(--accent-rgb), 0.4), inset 0 1px 0 rgba(255, 255, 255, 0.2)'
           };
           transition: all 0.24s cubic-bezier(0.16, 1, 0.3, 1);
         }
@@ -336,8 +336,8 @@ export function HeroSection({
           background: #e05e46;
           box-shadow: ${
             isLight
-              ? '0 14px 32px rgba(214, 82, 58, 0.36)'
-              : '0 12px 36px rgba(214, 82, 58, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.3)'
+              ? '0 14px 32px rgba(var(--accent-rgb), 0.36)'
+              : '0 12px 36px rgba(var(--accent-rgb), 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.3)'
           };
         }
 
@@ -454,26 +454,26 @@ export function HeroSection({
             >
               <div style={{ color: 'var(--text-muted)' }}>// Zero-backend AST execution</div>
               <div>
-                <span style={{ color: '#D6523A' }}>function</span>{' '}
+                <span style={{ color: 'var(--accent)' }}>function</span>{' '}
                 <span style={{ color: amberTone }}>bubbleSort</span>(
                 <span>arr</span>) &#123;
               </div>
               <div style={{ paddingLeft: 12 }}>
-                <span style={{ color: '#D6523A' }}>const</span> n = arr.length;
+                <span style={{ color: 'var(--accent)' }}>const</span> n = arr.length;
               </div>
               <div style={{ paddingLeft: 12 }}>
-                <span style={{ color: '#D6523A' }}>for</span> (
-                <span style={{ color: '#D6523A' }}>let</span> i = 0; i &lt; n; i++) &#123;
+                <span style={{ color: 'var(--accent)' }}>for</span> (
+                <span style={{ color: 'var(--accent)' }}>let</span> i = 0; i &lt; n; i++) &#123;
               </div>
               <div style={{ paddingLeft: 24 }}>
-                <span style={{ color: '#D6523A' }}>for</span> (
-                <span style={{ color: '#D6523A' }}>let</span> j = 0; j &lt; n - i - 1; j++) &#123;
+                <span style={{ color: 'var(--accent)' }}>for</span> (
+                <span style={{ color: 'var(--accent)' }}>let</span> j = 0; j &lt; n - i - 1; j++) &#123;
               </div>
               {/* Highlighted swap line */}
               <div
                 style={{
                   paddingLeft: 36,
-                  background: isLight ? 'rgba(214, 82, 58, 0.14)' : 'rgba(214, 82, 58, 0.22)',
+                  background: isLight ? 'rgba(var(--accent-rgb), 0.14)' : 'rgba(var(--accent-rgb), 0.22)',
                   borderLeft: '2px solid var(--accent)',
                   margin: '2px -16px 2px -14px',
                   paddingRight: 16,
@@ -590,7 +590,7 @@ export function HeroSection({
 
                   if (isActive) {
                     bg = 'var(--accent)';
-                    border = '1px solid #FF5A36';
+                    border = '1px solid var(--accent)';
                   } else if (isComp) {
                     bg = isLight ? '#D99B26' : '#E5A93C';
                     border = isLight ? '1px solid #B7791F' : '1px solid #F6E05E';

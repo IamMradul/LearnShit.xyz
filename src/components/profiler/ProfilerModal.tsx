@@ -165,11 +165,11 @@ export const ProfilerModal: React.FC<ProfilerModalProps> = ({ isOpen, onClose })
                 width: 32,
                 height: 32,
                 borderRadius: 8,
-                background: 'rgba(214, 82, 58, 0.15)',
+                background: 'rgba(var(--accent-rgb), 0.15)',
                 display: 'flex',
                 alignItems: 'center',
                 justifyContent: 'center',
-                color: '#D6523A',
+                color: 'var(--accent)',
               }}
             >
               <Cpu size={18} />
@@ -203,7 +203,7 @@ export const ProfilerModal: React.FC<ProfilerModalProps> = ({ isOpen, onClose })
           <div style={{ display: 'grid', gridTemplateColumns: 'repeat(4, 1fr)', gap: 10 }}>
             <div style={{ background: 'rgba(255,255,255,0.03)', borderRadius: 10, padding: '12px 14px', border: '1px solid var(--border-subtle)' }}>
               <span style={{ fontSize: 10, color: 'var(--text-muted)', textTransform: 'uppercase' }}>Complexity</span>
-              <div style={{ fontSize: 18, fontWeight: 700, color: '#D6523A', fontFamily: "'JetBrains Mono', monospace", marginTop: 2 }}>
+              <div style={{ fontSize: 18, fontWeight: 700, color: 'var(--accent)', fontFamily: "'JetBrains Mono', monospace", marginTop: 2 }}>
                 {metrics.detectedComplexity}
               </div>
               <span style={{ fontSize: 10, color: '#2ed573' }}>Fit: {metrics.fitConfidence}</span>
@@ -284,7 +284,7 @@ export const ProfilerModal: React.FC<ProfilerModalProps> = ({ isOpen, onClose })
                   y1={padding}
                   x2={padding + (currentIndex / Math.max(metrics.memoryTimeline.length - 1, 1)) * (svgWidth - padding * 2)}
                   y2={svgHeight - padding}
-                  stroke="#D6523A"
+                  stroke="var(--accent)"
                   strokeWidth={2}
                   strokeDasharray="2 2"
                 />
@@ -293,8 +293,8 @@ export const ProfilerModal: React.FC<ProfilerModalProps> = ({ isOpen, onClose })
           </div>
 
           {/* Explanation Text */}
-          <div style={{ background: 'rgba(214, 82, 58, 0.08)', borderRadius: 10, padding: 12, border: '1px solid rgba(214, 82, 58, 0.2)' }}>
-            <span style={{ fontSize: 11, fontWeight: 700, color: '#D6523A', textTransform: 'uppercase' }}>
+          <div style={{ background: 'rgba(var(--accent-rgb), 0.08)', borderRadius: 10, padding: 12, border: '1px solid rgba(var(--accent-rgb), 0.2)' }}>
+            <span style={{ fontSize: 11, fontWeight: 700, color: 'var(--accent)', textTransform: 'uppercase' }}>
               Complexity Analysis
             </span>
             <p style={{ margin: '4px 0 0', fontSize: 12, color: 'var(--text-secondary)', lineHeight: 1.5 }}>
@@ -357,7 +357,7 @@ export const ProfilerModal: React.FC<ProfilerModalProps> = ({ isOpen, onClose })
             onClick={onClose}
             style={{
               padding: '6px 16px',
-              background: '#D6523A',
+              background: 'var(--accent)',
               border: 'none',
               borderRadius: 8,
               color: '#FFFFFF',

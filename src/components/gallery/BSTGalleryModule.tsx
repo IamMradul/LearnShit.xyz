@@ -3,6 +3,7 @@ import * as d3 from 'd3';
 import { Play, RotateCcw, Search, Plus, Trash2, ArrowRight, Upload, Sparkles } from 'lucide-react';
 import { useEditorStore } from '../../store/editorStore';
 import { useTraceStore } from '../../store/traceStore';
+import { navigate } from '../../utils/router';
 
 interface BSTNode {
   val: number;
@@ -157,7 +158,7 @@ export const BSTGalleryModule: React.FC = () => {
       .attr('r', 16)
       .attr('fill', (d) => {
         if (d.data.val === targetVal) return 'rgba(34, 197, 94, 0.25)';
-        if (activePath.includes(d.data.val)) return 'rgba(214, 82, 58, 0.25)';
+        if (activePath.includes(d.data.val)) return 'rgba(var(--accent-rgb), 0.25)';
         return 'var(--bg-tertiary)';
       })
       .attr('stroke', (d) => {
@@ -304,9 +305,10 @@ class Solution:
     setCode(pythonCode);
     setInput(`[[50, 30, 70, 20, 40, 60, 80], ${inputVal || 25}]`);
 
-    // Smooth scroll up to visualizer canvas
-    const el = document.getElementById('visualizer-workspace');
+    // Smooth scroll up to visualizer canvas or navigate
+    const el = document.getElementById('visualizer-workspace') || document.getElementById('playground-inline-visualizer');
     if (el) el.scrollIntoView({ behavior: 'smooth' });
+    else navigate('/visualizer');
   };
 
   return (
@@ -338,7 +340,7 @@ class Solution:
               style={{
                 fontSize: 10,
                 fontFamily: "'JetBrains Mono', monospace",
-                background: 'rgba(214, 82, 58, 0.15)',
+                background: 'rgba(var(--accent-rgb), 0.15)',
                 color: 'var(--accent)',
                 padding: '2px 6px',
                 borderRadius: 4,
@@ -373,7 +375,7 @@ class Solution:
             display: 'flex',
             alignItems: 'center',
             gap: 6,
-            background: 'rgba(214, 82, 58, 0.12)',
+            background: 'rgba(var(--accent-rgb), 0.12)',
             border: '1px solid var(--accent)',
             borderRadius: 6,
             padding: '6px 12px',
@@ -463,7 +465,7 @@ class Solution:
               alignItems: 'center',
               gap: 4,
               padding: '6px 12px',
-              background: 'rgba(214, 82, 58, 0.15)',
+              background: 'rgba(var(--accent-rgb), 0.15)',
               border: '1px solid var(--accent)',
               borderRadius: 6,
               color: 'var(--accent)',

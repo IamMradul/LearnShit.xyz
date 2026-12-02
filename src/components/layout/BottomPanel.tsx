@@ -181,7 +181,7 @@ export const BottomPanel: React.FC = () => {
                       <span
                         style={{
                           fontSize: 9.5,
-                          background: 'rgba(214, 82, 58, 0.25)',
+                          background: 'rgba(var(--accent-rgb), 0.25)',
                           border: '1px solid var(--accent)',
                           color: 'var(--text-primary)',
                           padding: '1px 6px',
@@ -227,9 +227,9 @@ export const BottomPanel: React.FC = () => {
                       marginTop: 6,
                       padding: '4px 8px',
                       borderRadius: 4,
-                      background: 'rgba(214, 82, 58, 0.15)',
-                      border: '1px solid rgba(214, 82, 58, 0.35)',
-                      color: '#ff7b72',
+                      background: 'rgba(var(--accent-rgb), 0.15)',
+                      border: '1px solid rgba(var(--accent-rgb), 0.35)',
+                      color: 'var(--accent)',
                       fontSize: 10.5,
                       fontFamily: "'JetBrains Mono', monospace",
                     }}

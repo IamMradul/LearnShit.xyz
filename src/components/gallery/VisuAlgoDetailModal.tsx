@@ -2,7 +2,9 @@ import React, { useState } from 'react';
 import type { VisuAlgoItem } from './visuAlgoData';
 import { useEditorStore } from '../../store/editorStore';
 import { useTraceStore } from '../../store/traceStore';
+import { useUIStore } from '../../store/uiStore';
 import { getAdapter } from '../../engine/adapters/AdapterRegistry';
+import { navigate } from '../../utils/router';
 import {
   X,
   Play,
@@ -18,12 +20,14 @@ import {
 interface VisuAlgoDetailModalProps {
   item: VisuAlgoItem | null;
   mode: 'overview' | 'training';
+  onVisualizeInPlace?: (item: VisuAlgoItem) => void;
   onClose: () => void;
 }
 
 export const VisuAlgoDetailModal: React.FC<VisuAlgoDetailModalProps> = ({
   item,
   mode,
+  onVisualizeInPlace,
   onClose,
 }) => {
   const { setCode, setInput, setLanguage } = useEditorStore();
@@ -43,19 +47,27 @@ export const VisuAlgoDetailModal: React.FC<VisuAlgoDetailModalProps> = ({
     setCode(code);
     setInput(input);
     setLanguage(selectedLang);
+    useTraceStore.getState().setTraceSource('gallery');
+    useUIStore.getState().setCenterViewMode('ds');
+    setRunning(true);
+    setError(null);
     onClose();
 
-    // Scroll smoothly to visualizer workspace
-    const visualizerEl =
-      document.getElementById('ide-anchor') ||
-      document.getElementById('visualizer') ||
-      document.getElementById('workspace');
-    if (visualizerEl) {
-      visualizerEl.scrollIntoView({ behavior: 'smooth' });
+    if (onVisualizeInPlace) {
+      onVisualizeInPlace(item);
+    } else {
+      const visualizerEl =
+        document.getElementById('ide-anchor') ||
+        document.getElementById('playground-inline-visualizer') ||
+        document.getElementById('visualizer');
+      if (visualizerEl) {
+        visualizerEl.scrollIntoView({ behavior: 'smooth' });
+      } else {
+        navigate('/visualizer');
+      }
     }
 
     // Auto-run trace
-    setRunning(true);
     try {
       const adapter = getAdapter(selectedLang);
       const res = await adapter.trace({
@@ -114,7 +126,7 @@ export const VisuAlgoDetailModal: React.FC<VisuAlgoDetailModalProps> = ({
             height: 160,
             position: 'relative',
             overflow: 'hidden',
-            background: `radial-gradient(circle at 50% 50%, ${(item.themeColor || 'var(--accent)')}18 0%, var(--bg-tertiary) 88%)`,
+            background: `radial-gradient(circle at 50% 50%, ${(item.themeColor || '#A8B4C4')}18 0%, var(--bg-tertiary) 88%)`,
             borderBottom: '1px solid var(--border)',
             display: 'flex',
             alignItems: 'center',
@@ -158,8 +170,8 @@ export const VisuAlgoDetailModal: React.FC<VisuAlgoDetailModalProps> = ({
                     fontSize: 10,
                     padding: '2px 8px',
                     borderRadius: 12,
-                    background: 'rgba(214, 82, 58, 0.15)',
-                    color: '#D6523A',
+                    background: 'rgba(var(--accent-rgb), 0.15)',
+                    color: 'var(--accent)',
                     fontFamily: "'JetBrains Mono', monospace",
                     fontWeight: 700,
                   }}
@@ -210,9 +222,9 @@ export const VisuAlgoDetailModal: React.FC<VisuAlgoDetailModalProps> = ({
               style={{
                 padding: '6px 14px',
                 borderRadius: 8,
-                background: activeTab === 'quiz' ? 'rgba(214, 82, 58, 0.2)' : 'transparent',
-                border: `1px solid ${activeTab === 'quiz' ? '#D6523A' : 'transparent'}`,
-                color: activeTab === 'quiz' ? '#D6523A' : 'var(--text-muted)',
+                background: activeTab === 'quiz' ? 'rgba(var(--accent-rgb), 0.2)' : 'transparent',
+                border: `1px solid ${activeTab === 'quiz' ? 'var(--accent)' : 'transparent'}`,
+                color: activeTab === 'quiz' ? 'var(--accent)' : 'var(--text-muted)',
                 fontSize: 12,
                 fontWeight: 600,
                 cursor: 'pointer',
@@ -234,7 +246,7 @@ export const VisuAlgoDetailModal: React.FC<VisuAlgoDetailModalProps> = ({
                     <Clock size={13} />
                     <span>TIME COMPLEXITY</span>
                   </div>
-                  <div style={{ fontSize: 16, fontWeight: 700, color: '#D6523A', fontFamily: "'JetBrains Mono', monospace", marginTop: 4 }}>
+                  <div style={{ fontSize: 16, fontWeight: 700, color: 'var(--accent)', fontFamily: "'JetBrains Mono', monospace", marginTop: 4 }}>
                     {item.complexity}
                   </div>
                 </div>
@@ -321,7 +333,7 @@ export const VisuAlgoDetailModal: React.FC<VisuAlgoDetailModalProps> = ({
 
           {activeTab === 'quiz' && (
             <div style={{ display: 'flex', flexDirection: 'column', gap: 12 }}>
-              <div style={{ display: 'flex', alignItems: 'center', gap: 6, color: '#D6523A' }}>
+              <div style={{ display: 'flex', alignItems: 'center', gap: 6, color: 'var(--accent)' }}>
                 <HelpCircle size={16} />
                 <span style={{ fontSize: 13, fontWeight: 700 }}>Training Checkpoint</span>
               </div>
@@ -341,13 +353,13 @@ export const VisuAlgoDetailModal: React.FC<VisuAlgoDetailModalProps> = ({
                         quizAnswer === i
                           ? i === 0
                             ? 'rgba(22, 163, 74, 0.14)'
-                            : 'rgba(214, 82, 58, 0.15)'
+                            : 'rgba(var(--accent-rgb), 0.15)'
                           : 'var(--border-subtle)',
                       border: `1px solid ${
                         quizAnswer === i
                           ? i === 0
                             ? '#16a34a'
-                            : '#D6523A'
+                            : 'var(--accent)'
                           : 'var(--border)'
                       }`,
                       color: 'var(--text-primary)',
@@ -387,7 +399,7 @@ export const VisuAlgoDetailModal: React.FC<VisuAlgoDetailModalProps> = ({
               gap: 8,
               padding: '8px 16px',
               borderRadius: 8,
-              background: '#D6523A',
+              background: 'var(--accent)',
               border: 'none',
               color: '#ffffff',
               fontSize: 13,

@@ -329,7 +329,7 @@ export const VisualizerHeader: React.FC = () => {
                     padding: '8px 14px',
                     background:
                       !isAutoDetecting && l.id === language
-                        ? 'rgba(214, 82, 58, 0.15)'
+                        ? 'rgba(var(--accent-rgb), 0.15)'
                         : 'transparent',
                     border: 'none',
                     color: !isAutoDetecting && l.id === language ? 'var(--accent)' : 'var(--text-primary)',

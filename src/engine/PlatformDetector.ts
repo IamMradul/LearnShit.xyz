@@ -270,7 +270,7 @@ export function identifyPlatform(
     return {
       platform: 'custom',
       platformName: 'Custom Algorithm',
-      badgeColor: '#D6523A',
+      badgeColor: '#A8B4C4',
       badgeIcon: '⚡',
       confidence: 0,
       explanation: 'No code entered yet',
@@ -403,7 +403,7 @@ export function identifyPlatform(
     return {
       platform: 'custom',
       platformName: 'Algorithm Function',
-      badgeColor: '#D6523A',
+      badgeColor: '#A8B4C4',
       badgeIcon: '⚙️',
       confidence: 0.8,
       problemName: matchedProblem.name,
@@ -418,7 +418,7 @@ export function identifyPlatform(
   return {
     platform: 'custom',
     platformName: 'Algorithm Program',
-    badgeColor: '#D6523A',
+    badgeColor: '#A8B4C4',
     badgeIcon: '⚙️',
     confidence: 0.5,
     problemName: detectedMethod ? formatProblemName(detectedMethod) : 'Custom Algorithm',

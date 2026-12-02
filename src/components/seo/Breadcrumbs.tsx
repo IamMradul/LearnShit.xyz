@@ -1,5 +1,6 @@
 import React from 'react';
 import { ChevronRight, Home } from 'lucide-react';
+import { navigate } from '../../utils/router';
 
 export interface BreadcrumbItem {
   name: string;
@@ -21,7 +22,7 @@ export const Breadcrumbs: React.FC<BreadcrumbsProps> = ({ items }) => {
         marginBottom: 20,
         fontSize: 13,
         fontFamily: "'Inter', -apple-system, sans-serif",
-        color: 'rgba(247, 245, 239, 0.6)',
+        color: 'var(--text-secondary)',
       }}
     >
       <ol
@@ -49,11 +50,15 @@ export const Breadcrumbs: React.FC<BreadcrumbsProps> = ({ items }) => {
               {index === 0 ? (
                 <a
                   href={item.url}
+                  onClick={(e) => {
+                    e.preventDefault();
+                    navigate(item.url);
+                  }}
                   style={{
                     display: 'inline-flex',
                     alignItems: 'center',
                     gap: 4,
-                    color: isLast ? 'var(--text-primary)' : 'rgba(247, 245, 239, 0.7)',
+                    color: isLast ? 'var(--text-primary)' : 'var(--text-secondary)',
                     textDecoration: 'none',
                     fontWeight: isLast ? 600 : 400,
                   }}
@@ -74,8 +79,12 @@ export const Breadcrumbs: React.FC<BreadcrumbsProps> = ({ items }) => {
               ) : (
                 <a
                   href={item.url}
+                  onClick={(e) => {
+                    e.preventDefault();
+                    navigate(item.url);
+                  }}
                   style={{
-                    color: 'rgba(247, 245, 239, 0.7)',
+                    color: 'var(--text-secondary)',
                     textDecoration: 'none',
                   }}
                 >

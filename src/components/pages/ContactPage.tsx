@@ -76,11 +76,11 @@ export const ContactPage: React.FC = () => {
                   width: 40,
                   height: 40,
                   borderRadius: 10,
-                  background: 'rgba(214, 82, 58, 0.12)',
+                  background: 'rgba(var(--accent-rgb), 0.12)',
                   display: 'flex',
                   alignItems: 'center',
                   justifyContent: 'center',
-                  color: '#D6523A',
+                  color: 'var(--accent)',
                   marginBottom: 16,
                 }}
               >
@@ -118,7 +118,7 @@ export const ContactPage: React.FC = () => {
                 alignItems: 'center',
                 gap: 6,
                 marginTop: 20,
-                color: '#D6523A',
+                color: 'var(--accent)',
                 fontFamily: "'Inter', sans-serif",
                 fontSize: 13,
                 fontWeight: 600,

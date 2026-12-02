@@ -244,7 +244,7 @@ export const RecursionTreeRenderer: React.FC<RecursionTreeRendererProps> = ({
               key={i}
               d={d}
               fill="none"
-              stroke={link.to.isActive ? '#D6523A' : isLight ? 'rgba(16, 18, 22, 0.22)' : 'rgba(247, 245, 239, 0.2)'}
+              stroke={link.to.isActive ? 'var(--accent)' : isLight ? 'rgba(16, 18, 22, 0.22)' : 'rgba(247, 245, 239, 0.2)'}
               strokeWidth={link.to.isActive ? 2.5 : 1.5}
               strokeDasharray={link.to.isCompleted ? 'none' : '4 3'}
               style={{
@@ -258,7 +258,7 @@ export const RecursionTreeRenderer: React.FC<RecursionTreeRendererProps> = ({
         {allNodes.map((node) => {
           const completedGreen = isLight ? '#15803d' : '#2ed573';
           const bg = node.isActive
-            ? '#D6523A'
+            ? 'var(--accent)'
             : node.isCompleted
             ? isLight ? 'rgba(21, 128, 61, 0.14)' : 'rgba(46, 213, 115, 0.15)'
             : isLight ? '#ECEAE3' : 'rgba(255, 255, 255, 0.05)';
@@ -279,7 +279,7 @@ export const RecursionTreeRenderer: React.FC<RecursionTreeRendererProps> = ({
                 <circle
                   r={32}
                   fill="none"
-                  stroke="rgba(214, 82, 58, 0.4)"
+                  stroke="rgba(var(--accent-rgb), 0.4)"
                   strokeWidth={8}
                 />
               )}

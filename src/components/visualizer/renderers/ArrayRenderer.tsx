@@ -16,23 +16,23 @@ interface ArrayRendererProps {
 const DARK_COLOR = {
   default: '#252830',
   compare: '#E5A93C',
-  swap: '#D6523A',
+  swap: 'var(--accent)',
   current: '#F7F5EF',
   visited: '#38A169',
   done: '#1A1D24',
   pivot: '#9F7AEA',
-  highlight: '#FF5A36',
+  highlight: 'var(--accent)',
 };
 
 const LIGHT_COLOR = {
   default: '#D6D4CB',
   compare: '#D99B26',
-  swap: '#D6523A',
+  swap: 'var(--accent)',
   current: '#101216',
   visited: '#276749',
   done: '#E1DFD7',
   pivot: '#6B46C1',
-  highlight: '#DD6B20',
+  highlight: 'var(--accent)',
 };
 
 function getColor(op: string | undefined, isLight: boolean): string {
@@ -145,7 +145,7 @@ export const ArrayRenderer: React.FC<ArrayRendererProps> = ({
           const idx = vObj.value;
           if (idx >= 0 && idx < arr.length) {
             let pColor = isLight ? '#5A5955' : '#6E6D68';
-            if (vName === 'i') pColor = '#D6523A';
+            if (vName === 'i') pColor = 'var(--accent)';
             else if (vName === 'j') pColor = isLight ? '#B7791F' : '#E5A93C';
             else if (vName === 'mid') pColor = isLight ? '#6B46C1' : '#9F7AEA';
             pointers.push({ label: vName, index: idx, color: pColor });
@@ -244,7 +244,7 @@ export const ArrayRenderer: React.FC<ArrayRendererProps> = ({
       .attr('stroke', (d) => {
         const isSwapping = highlightMap[d.i]?.includes('swap');
         const isComparing = highlightMap[d.i]?.includes('compare');
-        if (isSwapping) return isLight ? '#B93822' : '#FF5A36';
+        if (isSwapping) return isLight ? '#B93822' : 'var(--accent)';
         if (isComparing) return isLight ? '#B7791F' : '#F6E05E';
         return isLight ? 'rgba(16, 18, 22, 0.16)' : 'rgba(247, 245, 239, 0.12)';
       })
@@ -274,7 +274,7 @@ export const ArrayRenderer: React.FC<ArrayRendererProps> = ({
       .attr('fill', (d) => {
         const isSwapping = highlightMap[d.i]?.includes('swap');
         const isComparing = highlightMap[d.i]?.includes('compare');
-        if (isSwapping) return isLight ? '#B93822' : '#D6523A';
+        if (isSwapping) return isLight ? '#B93822' : 'var(--accent)';
         if (isComparing) return isLight ? '#A16207' : '#E5A93C';
         return isLight ? '#101216' : '#F7F5EF';
       })

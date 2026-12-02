@@ -5,7 +5,7 @@ import { getInteractiveSteps } from '../interactiveStepsData';
 describe('Interactive Algorithm Playgrounds (26 modules)', () => {
   it('has interactive steps for each of the 26 topics without throwing', () => {
     for (const item of VISUALGO_ITEMS) {
-      const steps = getInteractiveSteps(item.id, item.themeColor || '#D6523A');
+      const steps = getInteractiveSteps(item.id, item.themeColor || '#A8B4C4');
       expect(steps.length, `Expected steps for ${item.id}`).toBeGreaterThanOrEqual(2);
       
       for (let sIdx = 0; sIdx < steps.length; sIdx++) {

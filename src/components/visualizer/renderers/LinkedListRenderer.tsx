@@ -17,8 +17,8 @@ interface LinkedListRendererProps {
 }
 
 const POINTER_COLORS: Record<string, string> = {
-  curr: '#D6523A',
-  current: '#D6523A',
+  curr: 'var(--accent)',
+  current: 'var(--accent)',
   head: '#58a6ff',
   prev: '#a371f7',
   nxt: '#2ed573',
@@ -256,7 +256,7 @@ export const LinkedListRenderer: React.FC<LinkedListRendererProps> = ({
               .attr('y1', cy)
               .attr('x2', targetCoord.x)
               .attr('y2', cy)
-              .attr('stroke', 'rgba(214, 82, 58, 0.85)')
+              .attr('stroke', 'rgba(var(--accent-rgb), 0.85)')
               .attr('stroke-width', 2)
               .attr('marker-end', 'url(#ll-arrow-right)');
           } else if (j === i - 1) {

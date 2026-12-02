@@ -180,8 +180,8 @@ export const GeometryRenderer: React.FC<GeometryRendererProps> = ({
             style={{
               padding: '2px 6px',
               borderRadius: 4,
-              background: 'rgba(214, 82, 58, 0.18)',
-              border: '1px solid rgba(214, 82, 58, 0.4)',
+              background: 'rgba(var(--accent-rgb), 0.18)',
+              border: '1px solid rgba(var(--accent-rgb), 0.4)',
               color: 'var(--accent)',
             }}
           >

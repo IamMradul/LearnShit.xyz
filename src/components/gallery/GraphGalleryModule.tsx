@@ -1,6 +1,7 @@
 import React, { useState, useEffect, useMemo, useRef } from 'react';
 import { Play, Pause, RotateCcw, ChevronRight, ChevronLeft, Upload, Network, Sparkles, Layers } from 'lucide-react';
 import { useEditorStore } from '../../store/editorStore';
+import { navigate } from '../../utils/router';
 
 interface GraphNode {
   id: string;
@@ -205,8 +206,9 @@ def ${algo.toLowerCase()}_traversal(graph, start):
       `[{"A": ["B", "C"], "B": ["A", "D", "E"], "C": ["A", "E"], "D": ["B", "F"], "E": ["B", "C", "F"], "F": ["D", "E"]}, "${startNode}"]`,
     );
 
-    const el = document.getElementById('visualizer-workspace');
+    const el = document.getElementById('visualizer-workspace') || document.getElementById('playground-inline-visualizer');
     if (el) el.scrollIntoView({ behavior: 'smooth' });
+    else navigate('/visualizer');
   };
 
   return (
@@ -238,7 +240,7 @@ def ${algo.toLowerCase()}_traversal(graph, start):
               style={{
                 fontSize: 10,
                 fontFamily: "'JetBrains Mono', monospace",
-                background: 'rgba(214, 82, 58, 0.15)',
+                background: 'rgba(var(--accent-rgb), 0.15)',
                 color: 'var(--accent)',
                 padding: '2px 6px',
                 borderRadius: 4,
@@ -273,7 +275,7 @@ def ${algo.toLowerCase()}_traversal(graph, start):
             display: 'flex',
             alignItems: 'center',
             gap: 6,
-            background: 'rgba(214, 82, 58, 0.12)',
+            background: 'rgba(var(--accent-rgb), 0.12)',
             border: '1px solid var(--accent)',
             borderRadius: 6,
             padding: '6px 12px',
@@ -337,7 +339,7 @@ def ${algo.toLowerCase()}_traversal(graph, start):
             const isFrontier = currentStep.frontier.includes(node.id);
 
             const fillColor = isCurrent
-              ? 'rgba(214, 82, 58, 0.3)'
+              ? 'rgba(var(--accent-rgb), 0.3)'
               : isVisited
               ? 'rgba(34, 197, 94, 0.2)'
               : isFrontier
@@ -435,7 +437,7 @@ def ${algo.toLowerCase()}_traversal(graph, start):
           style={{
             padding: '1px 6px',
             borderRadius: 3,
-            background: 'rgba(214, 82, 58, 0.2)',
+            background: 'rgba(var(--accent-rgb), 0.2)',
             color: 'var(--accent)',
             fontSize: 10,
             fontWeight: 700,

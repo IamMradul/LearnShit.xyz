@@ -145,9 +145,9 @@ export const VisualizerPane: React.FC = () => {
   } = useUIStore();
   const { code, input, stdin, language, setLanguage, modeOverride, setCode, setInput } = useEditorStore();
 
-  // Auto-initialize first trace on mount if code is present
+  // Auto-initialize first trace on mount if code is present and no trace is already running
   useEffect(() => {
-    if (steps.length === 0 && code.trim().length > 0) {
+    if (steps.length === 0 && code.trim().length > 0 && !useTraceStore.getState().isRunning) {
       const runInit = async () => {
         let effectiveLang = language;
         const langDetect = detectLanguage(code);
@@ -299,7 +299,7 @@ export const VisualizerPane: React.FC = () => {
             padding: '12px 20px',
             background: 'var(--surface-glass-strong)',
             backdropFilter: 'blur(16px)',
-            border: '1px solid rgba(214, 82, 58, 0.55)',
+            border: '1px solid rgba(var(--accent-rgb), 0.55)',
             borderRadius: 12,
             boxShadow: '0 12px 32px rgba(0,0,0,0.22)',
             maxWidth: '85%',
@@ -410,7 +410,7 @@ export const VisualizerPane: React.FC = () => {
               gap: 12,
               padding: '24px 32px',
               background: 'var(--surface-glass-strong)',
-              border: '1px solid rgba(214, 82, 58, 0.35)',
+              border: '1px solid rgba(var(--accent-rgb), 0.35)',
               borderRadius: 16,
               boxShadow: '0 16px 40px rgba(0,0,0,0.6)',
             }}
@@ -594,7 +594,7 @@ export const VisualizerPane: React.FC = () => {
               style={{
                 fontFamily: "'JetBrains Mono', monospace",
                 fontSize: 10,
-                background: 'rgba(214, 82, 58, 0.2)',
+                background: 'rgba(var(--accent-rgb), 0.2)',
                 color: 'var(--accent)',
                 padding: '1px 5px',
                 borderRadius: 4,
@@ -637,9 +637,9 @@ export const VisualizerPane: React.FC = () => {
           }}
         >
           <div style={{ display: 'flex', alignItems: 'center', gap: 5 }}>
-            <Activity size={12} color="#D6523A" />
+            <Activity size={12} color="var(--accent)" />
             <span style={{ fontSize: 10, color: 'var(--text-muted)', textTransform: 'uppercase', letterSpacing: '0.05em' }}>Time:</span>
-            <span style={{ fontSize: 11, fontWeight: 700, color: '#D6523A', fontFamily: "'JetBrains Mono', monospace" }}>{profileMetrics.bigO}</span>
+            <span style={{ fontSize: 11, fontWeight: 700, color: 'var(--accent)', fontFamily: "'JetBrains Mono', monospace" }}>{profileMetrics.bigO}</span>
           </div>
           <div style={{ width: 1, height: 12, background: 'var(--border)' }} />
           <div style={{ display: 'flex', alignItems: 'center', gap: 5 }}>
@@ -796,8 +796,8 @@ export const VisualizerPane: React.FC = () => {
                     width: 52,
                     height: 52,
                     borderRadius: 14,
-                    background: 'rgba(214, 82, 58, 0.15)',
-                    border: '1px solid rgba(214, 82, 58, 0.35)',
+                    background: 'rgba(var(--accent-rgb), 0.15)',
+                    border: '1px solid rgba(var(--accent-rgb), 0.35)',
                     display: 'flex',
                     alignItems: 'center',
                     justifyContent: 'center',

@@ -16,7 +16,7 @@ export const InteractivePlaygroundCard: React.FC<InteractivePlaygroundCardProps>
   onOpenDetail,
   onQuickLoad,
 }) => {
-  const accentColor = item.themeColor || 'var(--accent)';
+  const accentColor = item.themeColor || '#A8B4C4';
   const [currentInput, setCurrentInput] = useState(item.sampleInput);
   const steps: InteractiveStep[] = getInteractiveSteps(item.id, accentColor);
 
@@ -106,7 +106,7 @@ export const InteractivePlaygroundCard: React.FC<InteractivePlaygroundCardProps>
       }}
       onMouseEnter={(e) => {
         e.currentTarget.style.transform = 'translateY(-2px)';
-        e.currentTarget.style.borderColor = 'rgba(214, 82, 58, 0.45)';
+        e.currentTarget.style.borderColor = 'rgba(var(--accent-rgb), 0.45)';
       }}
       onMouseLeave={(e) => {
         e.currentTarget.style.transform = 'translateY(0)';

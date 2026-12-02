@@ -97,7 +97,7 @@ export function ResourcesSection({
             <span style={{ opacity: 0.4 }}>/</span>
             <span style={{ color: 'var(--text-primary)', fontWeight: 600 }}>Resources</span>
             <span style={{ opacity: 0.4 }}>/</span>
-            <span style={{ color: 'var(--accent, #D6523A)', fontWeight: 600 }}>
+            <span style={{ color: 'var(--accent)', fontWeight: 600 }}>
               {tab === 'books' ? 'Books' : tab === 'sheets' ? 'Sheets' : 'LearnShit Sheet'}
             </span>
           </div>
