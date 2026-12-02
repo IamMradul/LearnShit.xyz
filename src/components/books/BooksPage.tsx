@@ -4,7 +4,8 @@ import { ALGORITHM_PRESETS } from '../../engine/presets';
 import { useEditorStore } from '../../store/editorStore';
 import { useTraceStore } from '../../store/traceStore';
 import { useUIStore } from '../../store/uiStore';
-import { leaveBook, openBook, prepareDirectBook } from './bookNavigation';
+import { BooksIndexPanel } from './BooksIndexPanel';
+import { closeBookIndex, isBookIndexOpen, openBookIndex, leaveBook, openBook, prepareDirectBook } from './bookNavigation';
 import { navigate, useRouter } from '../../utils/router';
 import {
   BOOK_CATEGORIES,
@@ -273,9 +274,19 @@ export const BooksPage: React.FC = () => {
   const [searchQuery, setSearchQuery] = useState('');
   const [centerSlot, setCenterSlot] = useState<number>(0);
   const { search } = useRouter();
+  const indexOpen = isBookIndexOpen();
+  const browseButton = useRef<HTMLButtonElement>(null);
+  const restoreBrowseFocus = useRef(false);
   const params = new URLSearchParams(search);
   const bookId = params.get('book');
   const openedBook = allBooks.find(book => book.id === bookId) ?? null;
+  useEffect(() => {
+    if (indexOpen) restoreBrowseFocus.current = true;
+    else if (!bookId && restoreBrowseFocus.current) {
+      browseButton.current?.focus({ preventScroll: true });
+      restoreBrowseFocus.current = false;
+    }
+  }, [indexOpen, bookId]);
   const readingBook = params.has('read') ? openedBook : null;
   useEffect(() => { prepareDirectBook(); }, [search]);
   const [isMobile, setIsMobile] = useState<boolean>(false);
@@ -299,6 +310,7 @@ export const BooksPage: React.FC = () => {
   }, [allBooks, selectedCategory, searchQuery]);
 
   const count = filteredBooks.length;
+  const emptyMessage = `No books matched “${searchQuery}”.`;
   const stageRef = useRef<HTMLDivElement>(null);
   const cursorRef = useRef<HTMLDivElement>(null);
   const slotElsRef = useRef<Map<number, HTMLDivElement>>(new Map());
@@ -456,7 +468,7 @@ export const BooksPage: React.FC = () => {
   useEffect(() => {
     const onKeyDown = (e: KeyboardEvent) => {
       const target = e.target as HTMLElement | null;
-      if (readingBook) {
+      if (indexOpen || (e.key === 'Enter' && target === browseButton.current) || readingBook) {
         return;
       }
       if (openedBook) {
@@ -478,7 +490,7 @@ export const BooksPage: React.FC = () => {
     };
     window.addEventListener('keydown', onKeyDown);
     return () => window.removeEventListener('keydown', onKeyDown);
-  }, [readingBook, openedBook, stepBook, filteredBooks, count]);
+  }, [indexOpen, readingBook, openedBook, stepBook, filteredBooks, count]);
 
   const handleLoadPreset = useCallback(
     (book: CSBook) => {
@@ -591,61 +603,70 @@ export const BooksPage: React.FC = () => {
         </div>
 
         {/* Minimal hairline search bar */}
-        <div
-          style={{
-            display: 'inline-flex',
-            alignItems: 'center',
-            gap: 8,
-            borderBottom: `1px solid ${isLight ? 'rgba(16,18,22,0.2)' : 'rgba(247,245,239,0.2)'}`,
-            paddingBottom: 3,
-            width: isMobile ? '85%' : 300,
-          }}
-        >
-          <Search size={12} style={{ opacity: 0.55 }} />
-          <input
-            type="text"
-            value={searchQuery}
-            onChange={(e) => {
-              setSearchQuery(e.target.value);
-              resetShelfPosition();
-            }}
-            placeholder={`Search ${allBooks.length} CS & programming books...`}
+        <div style={{ display: 'flex', alignItems: 'center', gap: 12, width: isMobile ? '100%' : undefined }}>
+          <div
             style={{
-              flex: 1,
-              background: 'transparent',
-              border: 'none',
-              outline: 'none',
-              color: ink,
-              fontSize: 12,
-              fontFamily: "'Inter', sans-serif",
+              display: 'inline-flex',
+              alignItems: 'center',
+              gap: 8,
+              borderBottom: `1px solid ${isLight ? 'rgba(16,18,22,0.2)' : 'rgba(247,245,239,0.2)'}`,
+              paddingBottom: 3,
+              width: isMobile ? 'auto' : 300,
+              flex: isMobile ? 1 : undefined, minWidth: 0,
             }}
-          />
-          {searchQuery && (
-            <button
-              type="button"
-              onClick={() => {
-                setSearchQuery('');
+          >
+            <Search size={12} style={{ opacity: 0.55 }} />
+            <input
+              type="text"
+              value={searchQuery}
+              onChange={(e) => {
+                setSearchQuery(e.target.value);
                 resetShelfPosition();
               }}
+              placeholder={`Search ${allBooks.length} CS & programming books...`}
               style={{
-                background: 'none',
+                flex: 1, minWidth: 0,
+                background: 'transparent',
                 border: 'none',
+                outline: 'none',
                 color: ink,
-                opacity: 0.6,
-                cursor: 'pointer',
-                padding: 0,
+                fontSize: 12,
+                fontFamily: "'Inter', sans-serif",
               }}
-            >
-              <X size={12} />
-            </button>
-          )}
+            />
+            {searchQuery && (
+              <button
+                type="button"
+                onClick={() => {
+                  setSearchQuery('');
+                  resetShelfPosition();
+                }}
+                style={{
+                  background: 'none',
+                  border: 'none',
+                  color: ink,
+                  opacity: 0.6,
+                  cursor: 'pointer',
+                  padding: 0,
+                }}
+              >
+                <X size={12} />
+              </button>
+            )}
+          </div>
+          <button ref={browseButton} type="button" className="books-index-trigger" aria-haspopup="dialog"
+            onClick={() => { browseButton.current?.focus(); openBookIndex(); }}>
+            Browse all ({count})
+          </button>
         </div>
       </div>
+
+      {indexOpen && <BooksIndexPanel books={filteredBooks} emptyMessage={emptyMessage} onSelect={openBook} onClose={closeBookIndex} />}
 
       {/* ── Center 3D Endless Library Shelf ── */}
       {count === 0 ? (
         <div style={{ textAlign: 'center', padding: '80px 20px', opacity: 0.65 }}>
-          No books matched “{searchQuery}”.
+          {emptyMessage}
         </div>
       ) : (
         <div

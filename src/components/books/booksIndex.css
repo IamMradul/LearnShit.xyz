@@ -1,0 +1,46 @@
+.books-index-trigger, .books-index button {
+  color: inherit;
+  background: transparent;
+  cursor: pointer;
+}
+.books-index-trigger {
+  flex: none;
+  padding: 7px 12px;
+  border: 1px solid var(--border);
+  font-size: 12px;
+  font-weight: 600;
+}
+.books-index {
+  position: fixed;
+  inset: 0;
+  margin: auto;
+  width: min(720px, 92vw);
+  height: min(720px, 85dvh);
+  max-width: none;
+  max-height: none;
+  padding: 0;
+  border: 1px solid var(--border);
+  background: var(--bg-primary);
+  color: var(--text-primary);
+}
+.books-index::backdrop { background: rgb(0 0 0 / .62); }
+.books-index-sheet { height: 100%; display: flex; flex-direction: column; }
+.books-index header { display: flex; align-items: center; justify-content: space-between; padding: 10px 16px; border-bottom: 1px solid var(--border); }
+.books-index h2 { font: 600 22px 'Inter Tight', sans-serif; }
+.books-index header button { width: 44px; height: 44px; display: grid; place-items: center; }
+.books-index-body { display: grid; grid-template-columns: minmax(0, 1fr) auto; flex: 1; min-height: 0; }
+.books-index nav, .books-index-list { overflow-y: auto; overscroll-behavior: contain; }
+.books-index-list { padding: 0 16px 16px; }
+.books-index h3 { padding: 12px 0 4px; color: var(--text-secondary); }
+.books-index-row { width: 100%; min-height: 44px; padding: 8px 0; display: flex; align-items: baseline; justify-content: space-between; gap: 12px; text-align: left; border-bottom: 1px solid var(--border); }
+.books-index-row span { overflow-wrap: anywhere; }
+.books-index-row small { font-size: 11px; color: var(--text-secondary); }
+.books-index nav { display: flex; flex-direction: column; border-left: 1px solid var(--border); }
+.books-index nav button { min-width: 44px; flex: 1 0 21px; font-size: 12px; }
+.books-index nav button:disabled { opacity: .35; cursor: default; }
+.books-index button:enabled:hover { background: var(--bg-secondary); }
+@media (max-width: 767px) {
+  .books-index { width: 100%; height: 100dvh; border: 0; }
+  .books-index nav button { flex-basis: 44px; }
+  .books-index-trigger { min-height: 44px; }
+}

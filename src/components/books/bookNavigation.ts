@@ -7,13 +7,29 @@ function entry(): BookEntry | undefined {
   return state?.id === params.get('book') && state?.reader === params.has('read') ? state : undefined;
 }
 
+export function isBookIndexOpen() {
+  return typeof window !== 'undefined' && window.history.state?.libraryIndex === true;
+}
+
+export function openBookIndex() {
+  if (isBookIndexOpen()) return;
+  window.history.pushState({ libraryIndex: true }, '', window.location.href);
+  window.dispatchEvent(new Event('popstate'));
+}
+
+export function closeBookIndex() {
+  if (isBookIndexOpen()) window.history.back();
+}
+
 function pushBook(id: string, reader: boolean) {
   const url = new URL(window.location.href);
   const depth = (entry()?.depth ?? 0) + 1;
   url.searchParams.set('book', id);
   if (reader) url.searchParams.set('read', '1');
   else url.searchParams.delete('read');
-  window.history.pushState({ libraryBook: { id, reader, depth } }, '', url);
+  const state = { libraryBook: { id, reader, depth } };
+  if (isBookIndexOpen()) window.history.replaceState(state, '', url);
+  else window.history.pushState(state, '', url);
 }
 
 export function openBook(id: string, reader = false) {
