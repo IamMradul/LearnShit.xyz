@@ -1,4 +1,6 @@
-import React, { useState, useMemo, useEffect, useRef } from 'react';
+import { DsaCardsGrid } from './DsaCardsGrid';
+import { ComplexityLegend, ApproachBadge, TimeValue } from './ComplexityLegend';
+import React, { useState, useMemo, useRef } from 'react';
 import { Search, Table, LayoutGrid, RotateCcw } from 'lucide-react';
 import { DSA_TOPICS, type DsaKind, type DsaTopic } from '../../data/dsa/dsaData';
 import { DsaDetailModal } from './DsaDetailModal';
@@ -23,29 +25,17 @@ export const DsaHub: React.FC<DsaHubProps> = ({ onBackToHome }) => {
   const [viewMode, setViewMode] = useState<'cards' | 'matrix'>('cards');
   const [selectedTopicId, setSelectedTopicId] = useState<string | null>(null);
 
-  const hoverTimer = useRef<number | undefined>(undefined);
-  const openedByHover = useRef(false);
   const trigger = useRef<HTMLButtonElement | null>(null);
 
-  const cancelHover = () => {
-    window.clearTimeout(hoverTimer.current);
-    hoverTimer.current = undefined;
-  };
-
-  useEffect(() => () => window.clearTimeout(hoverTimer.current), []);
-
-  function openCard(button: HTMLButtonElement, id: string, hover: boolean) {
-    cancelHover();
+  function openCard(button: HTMLButtonElement, id: string) {
     trigger.current = button;
-    openedByHover.current = hover;
     setSelectedTopicId(id);
   }
 
   function closeTopic() {
-    setSelectedTopicId(null);
-    if (!openedByHover.current) trigger.current?.focus({ preventScroll: true });
-    openedByHover.current = false;
+    trigger.current?.focus({ preventScroll: true });
     trigger.current = null;
+    setSelectedTopicId(null);
   }
 
   const categories = useMemo(() => {
@@ -82,32 +72,6 @@ export const DsaHub: React.FC<DsaHubProps> = ({ onBackToHome }) => {
     setSearchQuery('');
     setSelectedCategory('All');
     setSelectedKind('All');
-  };
-
-  const getComplexityColor = (comp: string) => {
-    const lower = comp.toLowerCase();
-    if (
-      lower.includes('o(1)') ||
-      lower.includes('o(log n)') ||
-      lower.includes('o(α(n))') ||
-      lower.includes('o(l)')
-    ) {
-      return 'var(--accent-green, #2e9e5b)';
-    }
-    if (
-      (lower.includes('o(n)') || lower.includes('o(h)') || lower.includes('o(v)')) &&
-      !lower.includes('o(n log n)') &&
-      !lower.includes('o(n²)')
-    ) {
-      return '#4a8fe7';
-    }
-    if (lower.includes('o(n log n)') || lower.includes('o(v + e)') || lower.includes('log')) {
-      return '#c88a1e';
-    }
-    if (lower === '—') {
-      return 'var(--text-muted)';
-    }
-    return 'var(--accent)';
   };
 
   return (
@@ -245,57 +209,43 @@ export const DsaHub: React.FC<DsaHubProps> = ({ onBackToHome }) => {
         </div>
 
         {/* ── Editorial Header ── */}
-        <div
+        <header
           style={{
             marginBottom: 36,
             paddingBottom: 24,
             borderBottom: '1px solid var(--border-subtle)',
-            display: 'flex',
-            alignItems: 'flex-end',
-            justifyContent: 'space-between',
-            flexWrap: 'wrap',
-            gap: 16,
+            textAlign: 'center',
           }}
         >
-          <div>
-            <div
-              style={{
-                fontFamily: "'JetBrains Mono', monospace",
-                fontSize: 11,
-                letterSpacing: '0.14em',
-                textTransform: 'uppercase',
-                color: 'var(--accent)',
-                marginBottom: 8,
-              }}
-            >
-              Time &amp; Space Complexities
-            </div>
-            <h1
-              style={{
-                fontFamily: "'Oswald', sans-serif",
-                fontSize: 'clamp(1.9rem, 3.2vw, 2.75rem)',
-                fontWeight: 700,
-                letterSpacing: '0.02em',
-                textTransform: 'uppercase',
-                margin: 0,
-                lineHeight: 1.05,
-                color: 'var(--text-primary)',
-              }}
-            >
-              Cheatsheet
-            </h1>
-          </div>
-
+          <h1
+            style={{
+              fontFamily: "'Oswald', sans-serif",
+              fontSize: 'clamp(2.75rem, 5.5vw, 4.5rem)',
+              fontWeight: 700,
+              letterSpacing: '0.02em',
+              textTransform: 'uppercase',
+              margin: 0,
+              lineHeight: 1.05,
+              color: 'var(--text-primary)',
+            }}
+          >
+            Cheatsheet
+          </h1>
           <div
             style={{
               fontFamily: "'JetBrains Mono', monospace",
-              fontSize: 12,
-              color: 'var(--text-muted)',
+              fontSize: 11,
+              letterSpacing: '0.14em',
+              textTransform: 'uppercase',
+              color: 'var(--accent)',
+              marginTop: 8,
             }}
           >
-            {filteredTopics.length} of {DSA_TOPICS.length} structures &amp; algorithms
+            Time &amp; Space Complexities
           </div>
-        </div>
+        </header>
+
+        <ComplexityLegend />
 
         {/* ── Streamlined Filter Bar ── */}
         <div
@@ -418,25 +368,7 @@ export const DsaHub: React.FC<DsaHubProps> = ({ onBackToHome }) => {
 
         {/* ── Cards View: Operation-Centric Time & Space Grid ── */}
         {viewMode === 'cards' ? (
-          <div className="dsa-cards-grid">
-            {filteredTopics.map((topic) => (
-              <button
-                type="button"
-                key={topic.id}
-                className="dsa-topic-card"
-                aria-haspopup="dialog"
-                onPointerMove={(event) => {
-                  if (event.pointerType !== 'mouse' || hoverTimer.current !== undefined) return;
-                  const button = event.currentTarget;
-                  hoverTimer.current = window.setTimeout(() => openCard(button, topic.id, true), 220);
-                }}
-                onPointerLeave={cancelHover}
-                onClick={(event) => openCard(event.currentTarget, topic.id, false)}
-              >
-                {topic.name}
-              </button>
-            ))}
-          </div>
+          <DsaCardsGrid topics={filteredTopics} modalOpen={selectedTopicId !== null} onOpen={openCard} />
         ) : (
           /* ── Complexity Matrix View ── */
           <div
@@ -518,40 +450,36 @@ export const DsaHub: React.FC<DsaHubProps> = ({ onBackToHome }) => {
                           padding: '13px 12px',
                           fontFamily: "'JetBrains Mono', monospace",
                           fontSize: 11.5,
-                          color: getComplexityColor(searchVal),
                         }}
                       >
-                        {searchVal}
+                        <TimeValue value={searchVal} />
                       </td>
                       <td
                         style={{
                           padding: '13px 12px',
                           fontFamily: "'JetBrains Mono', monospace",
                           fontSize: 11.5,
-                          color: getComplexityColor(insertVal),
                         }}
                       >
-                        {insertVal}
+                        <TimeValue value={insertVal} />
                       </td>
                       <td
                         style={{
                           padding: '13px 12px',
                           fontFamily: "'JetBrains Mono', monospace",
                           fontSize: 11.5,
-                          color: getComplexityColor(deleteVal),
                         }}
                       >
-                        {deleteVal}
+                        <TimeValue value={deleteVal} />
                       </td>
                       <td
                         style={{
                           padding: '13px 12px',
                           fontFamily: "'JetBrains Mono', monospace",
                           fontSize: 11.5,
-                          color: getComplexityColor(t.timeComplexity.worst),
                         }}
                       >
-                        {t.timeComplexity.worst}
+                        <TimeValue value={t.timeComplexity.worst} /> <ApproachBadge id={t.id} />
                       </td>
                       <td
                         style={{
@@ -587,7 +515,6 @@ export const DsaHub: React.FC<DsaHubProps> = ({ onBackToHome }) => {
             currentIndex={safeIdx}
             totalCount={activeList.length}
             onClose={closeTopic}
-            dismissOnLeave={openedByHover.current}
             onPrev={() =>
               setSelectedTopicId(
                 activeList[(safeIdx - 1 + activeList.length) % activeList.length].id,
@@ -596,7 +523,6 @@ export const DsaHub: React.FC<DsaHubProps> = ({ onBackToHome }) => {
             onNext={() =>
               setSelectedTopicId(activeList[(safeIdx + 1) % activeList.length].id)
             }
-            getComplexityColor={getComplexityColor}
           />
         );
       })()}

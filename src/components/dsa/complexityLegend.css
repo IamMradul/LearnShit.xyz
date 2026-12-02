@@ -1,0 +1,16 @@
+[data-cp-tier="excellent"] { color: #63c68c; }
+[data-cp-tier="good"] { color: #78b4ff; }
+[data-cp-tier="limit"] { color: #edc75f; }
+[data-cp-tier="bad"] { color: #ff8885; }
+.light [data-cp-tier="excellent"] { color: #176738; }
+.light [data-cp-tier="good"] { color: #185ba4; }
+.light [data-cp-tier="limit"] { color: #805c00; }
+.light [data-cp-tier="bad"] { color: #ad302b; }
+.cp-legend { margin-bottom: 24px; padding: 20px; background: var(--bg-secondary); border: 1px solid var(--border); border-radius: 12px; }
+.cp-legend h2 { margin: 0; font-size: 18px; }
+.cp-legend p { margin: 8px 0; font-size: 14px; line-height: 1.5; }
+.cp-legend small { color: var(--text-secondary); }
+.cp-tiers { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 190px), 1fr)); gap: 16px; margin: 18px 0; }
+.cp-tiers > div { border-inline-start: 3px solid currentColor; padding-inline-start: 12px; }
+.cp-range { font-size: 13px; margin: 4px 0; }
+.cp-badge { display: inline-block; margin: 2px 4px; padding: 1px 6px; border: 1px solid var(--border); color: var(--text-secondary); border-radius: 5px; font: 600 11px/1.5 'Inter', sans-serif; white-space: nowrap; }

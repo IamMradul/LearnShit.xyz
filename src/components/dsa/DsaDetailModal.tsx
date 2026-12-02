@@ -1,3 +1,4 @@
+import { ApproachBadge, TimeValue } from './ComplexityLegend';
 import React, { useEffect } from 'react';
 import { ArrowLeft, ArrowRight, X } from 'lucide-react';
 import type { DsaTopic } from '../../data/dsa/dsaData';
@@ -7,11 +8,9 @@ interface DsaDetailModalProps {
   topic: DsaTopic;
   currentIndex: number;
   totalCount: number;
-  dismissOnLeave: boolean;
   onClose: () => void;
   onPrev: () => void;
   onNext: () => void;
-  getComplexityColor: (comp: string) => string;
 }
 
 function renderTopicEtching(topicId: string, ink: string, accent: string): React.ReactNode {
@@ -52,7 +51,8 @@ function renderTopicEtching(topicId: string, ink: string, accent: string): React
         </svg>
       );
 
-    case 'linked-list':
+    case 'singly-linked-list':
+    case 'doubly-linked-list':
       return (
         <svg viewBox="0 0 260 220" width="100%" height="100%" fill="none">
           {[28, 102, 176].map((x, idx) => (
@@ -110,7 +110,8 @@ function renderTopicEtching(topicId: string, ink: string, accent: string): React
         </svg>
       );
 
-    case 'queue-deque':
+    case 'queue':
+    case 'deque':
       return (
         <svg viewBox="0 0 260 220" width="100%" height="100%" fill="none">
           <circle cx="130" cy="110" r="64" stroke={ink} strokeOpacity={0.28} strokeWidth={1.1} />
@@ -265,8 +266,11 @@ function renderTopicEtching(topicId: string, ink: string, accent: string): React
 
     case 'merge-sort':
     case 'quick-sort':
-    case 'elementary-sorts':
-    case 'counting-radix-sort':
+    case 'insertion-sort':
+    case 'selection-sort':
+    case 'bubble-sort':
+    case 'counting-sort':
+    case 'radix-sort':
       return (
         <svg viewBox="0 0 260 220" width="100%" height="100%" fill="none">
           {[32, 68, 46, 98, 54, 118, 82].map((h, i) => (
@@ -302,8 +306,11 @@ function renderTopicEtching(topicId: string, ink: string, accent: string): React
         </svg>
       );
 
-    case 'graph-bfs-dfs':
-    case 'shortest-paths':
+    case 'bfs':
+    case 'dfs':
+    case 'dijkstra':
+    case 'bellman-ford':
+    case 'floyd-warshall':
       return (
         <svg viewBox="0 0 260 220" width="100%" height="100%" fill="none">
           <line x1="48" y1="110" x2="108" y2="56" stroke={accent} strokeOpacity={0.8} strokeWidth={1.3} />
@@ -372,11 +379,9 @@ export const DsaDetailModal: React.FC<DsaDetailModalProps> = ({
   topic,
   currentIndex,
   totalCount,
-  dismissOnLeave,
   onClose,
   onPrev,
   onNext,
-  getComplexityColor,
 }) => {
   const theme = useUIStore((s) => s.theme);
   const isLight = theme === 'light';
@@ -419,9 +424,6 @@ export const DsaDetailModal: React.FC<DsaDetailModalProps> = ({
       }}
     >
       <div
-        onPointerLeave={(event) => {
-          if (dismissOnLeave && event.pointerType === 'mouse') onClose();
-        }}
         onClick={(e) => e.stopPropagation()}
         className="dsa-popup-card"
         style={{
@@ -480,7 +482,7 @@ export const DsaDetailModal: React.FC<DsaDetailModalProps> = ({
         {/* Close Button */}
         <button
           type="button"
-          autoFocus={!dismissOnLeave}
+          autoFocus
           aria-label="Close card"
           onClick={onClose}
           style={{
@@ -586,7 +588,7 @@ export const DsaDetailModal: React.FC<DsaDetailModalProps> = ({
                 opacity: 0.9,
               }}
             >
-              “{topic.insight}”
+              “<TimeValue value={topic.insight} />”
             </p>
 
             {/* Operations Table: Time & Space for each basic operation */}
@@ -629,10 +631,9 @@ export const DsaDetailModal: React.FC<DsaDetailModalProps> = ({
                       fontFamily: "'JetBrains Mono', monospace",
                       fontSize: 11.5,
                       fontWeight: 600,
-                      color: getComplexityColor(op.time),
                     }}
                   >
-                    {op.time}
+                    <TimeValue value={op.time} />
                   </span>
                   <span
                     style={{
@@ -665,7 +666,7 @@ export const DsaDetailModal: React.FC<DsaDetailModalProps> = ({
                   Aux Space: {topic.spaceComplexity}
                 </div>
                 <div style={{ fontSize: 11, color: subInk }}>
-                  Worst: {topic.timeComplexity.worst} · Best: {topic.timeComplexity.best}
+                  Worst: <TimeValue value={topic.timeComplexity.worst} /> <ApproachBadge id={topic.id} /> · Best: <TimeValue value={topic.timeComplexity.best} />
                 </div>
               </div>
 

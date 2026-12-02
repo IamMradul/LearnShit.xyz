@@ -1,0 +1,30 @@
+.dsa-preview {
+  position: fixed;
+  z-index: 120;
+  width: min(420px, calc(100vw - 16px));
+  max-height: calc(100dvh - 16px);
+  overflow: auto;
+  overscroll-behavior: contain;
+  cursor: pointer;
+  color: var(--text-primary);
+  font: 14px/1.4 'Inter', sans-serif;
+}
+.dsa-preview-content {
+  padding: 14px 16px;
+  background: var(--bg-secondary);
+  border: 1px solid var(--accent);
+  border-radius: 8px;
+  transform-origin: var(--preview-origin);
+  animation: dsa-preview-in 120ms ease-out;
+}
+.dsa-preview strong { font-size: 15px; }
+.dsa-preview table { width: 100%; border-collapse: collapse; margin-top: 9px; font-size: 12px; }
+.dsa-preview th, .dsa-preview td { text-align: left; padding: 5px 8px 5px 0; border-top: 1px solid var(--border); }
+.dsa-preview thead th { color: var(--text-secondary); }
+.dsa-preview tbody th { font-weight: 500; }
+.dsa-preview td { font-family: 'JetBrains Mono', monospace; }
+@keyframes dsa-preview-in { from { opacity: 0; transform: scale(.98); } }
+@media (prefers-reduced-motion: reduce) {
+  .dsa-preview-content { animation-name: dsa-preview-fade; }
+  @keyframes dsa-preview-fade { from { opacity: 0; } }
+}
