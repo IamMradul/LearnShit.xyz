@@ -375,7 +375,7 @@ export const Navbar: React.FC<NavbarProps> = ({
               }}
             >
               <Layers size={15} style={{ color: isGalleryActive ? 'var(--accent, #D6523A)' : 'inherit' }} />
-              <span>Playgrounds</span>
+              <span>AlgoFactory</span>
             </a>
 
             {/* DSA Guide (Data Structures & Algorithms Encyclopedia) */}
@@ -416,7 +416,7 @@ export const Navbar: React.FC<NavbarProps> = ({
               }}
             >
               <Cpu size={15} style={{ color: isDsaActive ? 'var(--accent, #D6523A)' : 'inherit' }} />
-              <span>DSA Guide</span>
+              <span>Cheatsheet</span>
             </a>
 
             {/* CS Books Library */}
@@ -457,7 +457,7 @@ export const Navbar: React.FC<NavbarProps> = ({
               }}
             >
               <BookOpen size={15} style={{ color: isBooksActive ? 'var(--accent, #D6523A)' : 'inherit' }} />
-              <span>Books</span>
+              <span>Library</span>
             </a>
 
             {/* Resources (Problem Sheets) */}
@@ -498,7 +498,7 @@ export const Navbar: React.FC<NavbarProps> = ({
               }}
             >
               <FileText size={15} style={{ color: isSheetsActive ? 'var(--accent, #D6523A)' : 'inherit' }} />
-              <span>Resources</span>
+              <span>DSA Sheet</span>
             </a>
           </nav>
 
@@ -699,7 +699,7 @@ export const Navbar: React.FC<NavbarProps> = ({
           >
             <div style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
               <Layers size={16} color="var(--accent, #D6523A)" />
-              <span>Algorithm Playgrounds (26)</span>
+              <span>AlgoFactory</span>
             </div>
             <ChevronRight size={14} style={{ opacity: 0.5 }} />
           </a>
@@ -729,7 +729,7 @@ export const Navbar: React.FC<NavbarProps> = ({
           >
             <div style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
               <Cpu size={16} color="var(--accent, #D6523A)" />
-              <span>Data Structures &amp; Algorithms Guide</span>
+              <span>Cheatsheet</span>
             </div>
             <ChevronRight size={14} style={{ opacity: 0.5 }} />
           </a>
@@ -759,7 +759,7 @@ export const Navbar: React.FC<NavbarProps> = ({
           >
             <div style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
               <BookOpen size={16} color="var(--accent, #D6523A)" />
-              <span>CS Books Library</span>
+              <span>Library</span>
             </div>
             <ChevronRight size={14} style={{ opacity: 0.5 }} />
           </a>
@@ -789,7 +789,7 @@ export const Navbar: React.FC<NavbarProps> = ({
           >
             <div style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
               <FileText size={16} color="var(--accent, #D6523A)" />
-              <span>Resources &amp; Problem Sheets</span>
+              <span>DSA Sheet</span>
             </div>
             <ChevronRight size={14} style={{ opacity: 0.5 }} />
           </a>
