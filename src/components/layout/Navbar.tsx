@@ -298,6 +298,46 @@ export const Navbar: React.FC<NavbarProps> = ({
             className="navbar-desktop-nav"
             aria-label="Main Navigation"
           >
+            {/* Algorithm Playgrounds / Catalog */}
+            <a
+              href="/playgrounds"
+              onClick={(e) => {
+                e.preventDefault();
+                handlePlaygroundsClick();
+              }}
+              style={{
+                display: 'inline-flex',
+                alignItems: 'center',
+                gap: 7,
+                padding: '6px 13px',
+                borderRadius: 8,
+                background: isGalleryActive ? 'rgba(214, 82, 58, 0.14)' : 'transparent',
+                border: isGalleryActive ? '1px solid rgba(214, 82, 58, 0.35)' : '1px solid transparent',
+                color: isGalleryActive ? 'var(--text-primary)' : 'var(--text-secondary)',
+                fontFamily: "'Inter', sans-serif",
+                fontSize: 13,
+                fontWeight: 600,
+                cursor: 'pointer',
+                textDecoration: 'none',
+                transition: 'all 0.18s ease',
+              }}
+              onMouseEnter={(e) => {
+                if (!isGalleryActive) {
+                  e.currentTarget.style.color = 'var(--text-primary)';
+                  e.currentTarget.style.background = isLight ? 'rgba(16, 18, 22, 0.06)' : 'rgba(247, 245, 239, 0.05)';
+                }
+              }}
+              onMouseLeave={(e) => {
+                if (!isGalleryActive) {
+                  e.currentTarget.style.color = 'var(--text-secondary)';
+                  e.currentTarget.style.background = 'transparent';
+                }
+              }}
+            >
+              <Layers size={15} style={{ color: isGalleryActive ? 'var(--accent, #D6523A)' : 'inherit' }} />
+              <span>AlgoFactory</span>
+            </a>
+
             {/* Visualizer / IDE */}
             <a
               href="/visualizer"
@@ -338,22 +378,23 @@ export const Navbar: React.FC<NavbarProps> = ({
               <span>Visualizer</span>
             </a>
 
-            {/* Algorithm Playgrounds / Catalog */}
+            {/* Resources (Problem Sheets) */}
             <a
-              href="/playgrounds"
+              href="/resources?tab=sheets"
               onClick={(e) => {
                 e.preventDefault();
-                handlePlaygroundsClick();
+                handleResourcesClick('sheets');
               }}
+              id="navbar-resources-btn"
               style={{
                 display: 'inline-flex',
                 alignItems: 'center',
                 gap: 7,
                 padding: '6px 13px',
                 borderRadius: 8,
-                background: isGalleryActive ? 'rgba(214, 82, 58, 0.14)' : 'transparent',
-                border: isGalleryActive ? '1px solid rgba(214, 82, 58, 0.35)' : '1px solid transparent',
-                color: isGalleryActive ? 'var(--text-primary)' : 'var(--text-secondary)',
+                background: isSheetsActive ? 'rgba(214, 82, 58, 0.14)' : 'transparent',
+                border: isSheetsActive ? '1px solid rgba(214, 82, 58, 0.35)' : '1px solid transparent',
+                color: isSheetsActive ? 'var(--text-primary)' : 'var(--text-secondary)',
                 fontFamily: "'Inter', sans-serif",
                 fontSize: 13,
                 fontWeight: 600,
@@ -362,20 +403,20 @@ export const Navbar: React.FC<NavbarProps> = ({
                 transition: 'all 0.18s ease',
               }}
               onMouseEnter={(e) => {
-                if (!isGalleryActive) {
+                if (!isSheetsActive) {
                   e.currentTarget.style.color = 'var(--text-primary)';
                   e.currentTarget.style.background = isLight ? 'rgba(16, 18, 22, 0.06)' : 'rgba(247, 245, 239, 0.05)';
                 }
               }}
               onMouseLeave={(e) => {
-                if (!isGalleryActive) {
+                if (!isSheetsActive) {
                   e.currentTarget.style.color = 'var(--text-secondary)';
                   e.currentTarget.style.background = 'transparent';
                 }
               }}
             >
-              <Layers size={15} style={{ color: isGalleryActive ? 'var(--accent, #D6523A)' : 'inherit' }} />
-              <span>AlgoFactory</span>
+              <FileText size={15} style={{ color: isSheetsActive ? 'var(--accent, #D6523A)' : 'inherit' }} />
+              <span>DSA Sheet</span>
             </a>
 
             {/* DSA Guide (Data Structures & Algorithms Encyclopedia) */}
@@ -458,47 +499,6 @@ export const Navbar: React.FC<NavbarProps> = ({
             >
               <BookOpen size={15} style={{ color: isBooksActive ? 'var(--accent, #D6523A)' : 'inherit' }} />
               <span>Library</span>
-            </a>
-
-            {/* Resources (Problem Sheets) */}
-            <a
-              href="/resources?tab=sheets"
-              onClick={(e) => {
-                e.preventDefault();
-                handleResourcesClick('sheets');
-              }}
-              id="navbar-resources-btn"
-              style={{
-                display: 'inline-flex',
-                alignItems: 'center',
-                gap: 7,
-                padding: '6px 13px',
-                borderRadius: 8,
-                background: isSheetsActive ? 'rgba(214, 82, 58, 0.14)' : 'transparent',
-                border: isSheetsActive ? '1px solid rgba(214, 82, 58, 0.35)' : '1px solid transparent',
-                color: isSheetsActive ? 'var(--text-primary)' : 'var(--text-secondary)',
-                fontFamily: "'Inter', sans-serif",
-                fontSize: 13,
-                fontWeight: 600,
-                cursor: 'pointer',
-                textDecoration: 'none',
-                transition: 'all 0.18s ease',
-              }}
-              onMouseEnter={(e) => {
-                if (!isSheetsActive) {
-                  e.currentTarget.style.color = 'var(--text-primary)';
-                  e.currentTarget.style.background = isLight ? 'rgba(16, 18, 22, 0.06)' : 'rgba(247, 245, 239, 0.05)';
-                }
-              }}
-              onMouseLeave={(e) => {
-                if (!isSheetsActive) {
-                  e.currentTarget.style.color = 'var(--text-secondary)';
-                  e.currentTarget.style.background = 'transparent';
-                }
-              }}
-            >
-              <FileText size={15} style={{ color: isSheetsActive ? 'var(--accent, #D6523A)' : 'inherit' }} />
-              <span>DSA Sheet</span>
             </a>
           </nav>
 
@@ -645,6 +645,36 @@ export const Navbar: React.FC<NavbarProps> = ({
           }}
         >
           <a
+            href="/playgrounds"
+            onClick={(e) => {
+              e.preventDefault();
+              handlePlaygroundsClick();
+            }}
+            style={{
+              display: 'flex',
+              alignItems: 'center',
+              justifyContent: 'space-between',
+              padding: '12px 16px',
+              borderRadius: 8,
+              background: 'var(--bg-tertiary)',
+              border: '1px solid var(--border)',
+              color: 'var(--text-primary)',
+              fontFamily: "'Inter', sans-serif",
+              fontSize: 14,
+              fontWeight: 600,
+              textDecoration: 'none',
+              cursor: 'pointer',
+              textAlign: 'left',
+            }}
+          >
+            <div style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
+              <Layers size={16} color="var(--accent, #D6523A)" />
+              <span>AlgoFactory</span>
+            </div>
+            <ChevronRight size={14} style={{ opacity: 0.5 }} />
+          </a>
+
+          <a
             href="/visualizer"
             onClick={(e) => {
               e.preventDefault();
@@ -675,10 +705,10 @@ export const Navbar: React.FC<NavbarProps> = ({
           </a>
 
           <a
-            href="/playgrounds"
+            href="/resources?tab=sheets"
             onClick={(e) => {
               e.preventDefault();
-              handlePlaygroundsClick();
+              handleResourcesClick('sheets');
             }}
             style={{
               display: 'flex',
@@ -686,8 +716,8 @@ export const Navbar: React.FC<NavbarProps> = ({
               justifyContent: 'space-between',
               padding: '12px 16px',
               borderRadius: 8,
-              background: 'var(--bg-tertiary)',
-              border: '1px solid var(--border)',
+              background: isSheetsActive ? 'rgba(214, 82, 58, 0.15)' : 'var(--bg-tertiary)',
+              border: isSheetsActive ? '1px solid rgba(214, 82, 58, 0.4)' : '1px solid var(--border)',
               color: 'var(--text-primary)',
               fontFamily: "'Inter', sans-serif",
               fontSize: 14,
@@ -698,8 +728,8 @@ export const Navbar: React.FC<NavbarProps> = ({
             }}
           >
             <div style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
-              <Layers size={16} color="var(--accent, #D6523A)" />
-              <span>AlgoFactory</span>
+              <FileText size={16} color="var(--accent, #D6523A)" />
+              <span>DSA Sheet</span>
             </div>
             <ChevronRight size={14} style={{ opacity: 0.5 }} />
           </a>
@@ -760,36 +790,6 @@ export const Navbar: React.FC<NavbarProps> = ({
             <div style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
               <BookOpen size={16} color="var(--accent, #D6523A)" />
               <span>Library</span>
-            </div>
-            <ChevronRight size={14} style={{ opacity: 0.5 }} />
-          </a>
-
-          <a
-            href="/resources?tab=sheets"
-            onClick={(e) => {
-              e.preventDefault();
-              handleResourcesClick('sheets');
-            }}
-            style={{
-              display: 'flex',
-              alignItems: 'center',
-              justifyContent: 'space-between',
-              padding: '12px 16px',
-              borderRadius: 8,
-              background: isSheetsActive ? 'rgba(214, 82, 58, 0.15)' : 'var(--bg-tertiary)',
-              border: isSheetsActive ? '1px solid rgba(214, 82, 58, 0.4)' : '1px solid var(--border)',
-              color: 'var(--text-primary)',
-              fontFamily: "'Inter', sans-serif",
-              fontSize: 14,
-              fontWeight: 600,
-              textDecoration: 'none',
-              cursor: 'pointer',
-              textAlign: 'left',
-            }}
-          >
-            <div style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
-              <FileText size={16} color="var(--accent, #D6523A)" />
-              <span>DSA Sheet</span>
             </div>
             <ChevronRight size={14} style={{ opacity: 0.5 }} />
           </a>
