@@ -7,6 +7,7 @@ interface DsaDetailModalProps {
   topic: DsaTopic;
   currentIndex: number;
   totalCount: number;
+  dismissOnLeave: boolean;
   onClose: () => void;
   onPrev: () => void;
   onNext: () => void;
@@ -371,6 +372,7 @@ export const DsaDetailModal: React.FC<DsaDetailModalProps> = ({
   topic,
   currentIndex,
   totalCount,
+  dismissOnLeave,
   onClose,
   onPrev,
   onNext,
@@ -417,7 +419,9 @@ export const DsaDetailModal: React.FC<DsaDetailModalProps> = ({
       }}
     >
       <div
-        key={topic.id}
+        onPointerLeave={(event) => {
+          if (dismissOnLeave && event.pointerType === 'mouse') onClose();
+        }}
         onClick={(e) => e.stopPropagation()}
         className="dsa-popup-card"
         style={{
@@ -426,7 +430,9 @@ export const DsaDetailModal: React.FC<DsaDetailModalProps> = ({
           background: cardBg,
           border: '1px solid var(--border)',
           borderRadius: 18,
-          overflow: 'hidden',
+          maxHeight: 'calc(100dvh - 40px)',
+          overflowY: 'auto',
+          overscrollBehavior: 'contain',
           position: 'relative',
           boxShadow: isLight
             ? '0 28px 70px rgba(16, 18, 22, 0.16), 0 4px 16px rgba(16, 18, 22, 0.06)'
@@ -474,6 +480,7 @@ export const DsaDetailModal: React.FC<DsaDetailModalProps> = ({
         {/* Close Button */}
         <button
           type="button"
+          autoFocus={!dismissOnLeave}
           aria-label="Close card"
           onClick={onClose}
           style={{

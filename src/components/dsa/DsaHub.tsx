@@ -1,5 +1,5 @@
-import React, { useState, useMemo } from 'react';
-import { Search, Table, LayoutGrid, RotateCcw, ArrowUpRight } from 'lucide-react';
+import React, { useState, useMemo, useEffect, useRef } from 'react';
+import { Search, Table, LayoutGrid, RotateCcw } from 'lucide-react';
 import { DSA_TOPICS, type DsaKind, type DsaTopic } from '../../data/dsa/dsaData';
 import { DsaDetailModal } from './DsaDetailModal';
 import { navigate } from '../../utils/router';
@@ -22,6 +22,31 @@ export const DsaHub: React.FC<DsaHubProps> = ({ onBackToHome }) => {
   const [selectedKind, setSelectedKind] = useState<DsaKind | 'All'>('All');
   const [viewMode, setViewMode] = useState<'cards' | 'matrix'>('cards');
   const [selectedTopicId, setSelectedTopicId] = useState<string | null>(null);
+
+  const hoverTimer = useRef<number | undefined>(undefined);
+  const openedByHover = useRef(false);
+  const trigger = useRef<HTMLButtonElement | null>(null);
+
+  const cancelHover = () => {
+    window.clearTimeout(hoverTimer.current);
+    hoverTimer.current = undefined;
+  };
+
+  useEffect(() => () => window.clearTimeout(hoverTimer.current), []);
+
+  function openCard(button: HTMLButtonElement, id: string, hover: boolean) {
+    cancelHover();
+    trigger.current = button;
+    openedByHover.current = hover;
+    setSelectedTopicId(id);
+  }
+
+  function closeTopic() {
+    setSelectedTopicId(null);
+    if (!openedByHover.current) trigger.current?.focus({ preventScroll: true });
+    openedByHover.current = false;
+    trigger.current = null;
+  }
 
   const categories = useMemo(() => {
     const set = new Set<string>();
@@ -99,18 +124,30 @@ export const DsaHub: React.FC<DsaHubProps> = ({ onBackToHome }) => {
       <style>{`
         .dsa-cards-grid {
           display: grid;
-          grid-template-columns: repeat(3, minmax(0, 1fr));
-          gap: 20px;
+          grid-template-columns: repeat(4, minmax(0, 1fr));
+          gap: 12px;
         }
-        @media (max-width: 1120px) {
-          .dsa-cards-grid {
-            grid-template-columns: repeat(2, minmax(0, 1fr));
-          }
+        @media (max-width: 900px) {
+          .dsa-cards-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
         }
-        @media (max-width: 680px) {
-          .dsa-cards-grid {
-            grid-template-columns: 1fr;
-          }
+        @media (max-width: 480px) {
+          .dsa-cards-grid { grid-template-columns: 1fr; }
+        }
+        .dsa-topic-card {
+          min-height: 60px;
+          padding: 12px 16px;
+          border: 1px solid var(--border);
+          border-radius: 8px;
+          background: var(--bg-secondary);
+          color: var(--text-primary);
+          font: inherit;
+          font-size: 15px;
+          font-weight: 600;
+          text-align: left;
+          cursor: pointer;
+        }
+        .dsa-topic-card:hover, .dsa-topic-card:focus-visible {
+          border-color: var(--accent);
         }
       `}</style>
       <div style={{ maxWidth: 1440, margin: '0 auto', padding: '0 28px' }}>
@@ -383,251 +420,21 @@ export const DsaHub: React.FC<DsaHubProps> = ({ onBackToHome }) => {
         {viewMode === 'cards' ? (
           <div className="dsa-cards-grid">
             {filteredTopics.map((topic) => (
-              <article
+              <button
+                type="button"
                 key={topic.id}
-                role="button"
-                tabIndex={0}
-                onClick={() => setSelectedTopicId(topic.id)}
-                onKeyDown={(e) => {
-                  if (e.key === 'Enter' || e.key === ' ') {
-                    e.preventDefault();
-                    setSelectedTopicId(topic.id);
-                  }
+                className="dsa-topic-card"
+                aria-haspopup="dialog"
+                onPointerMove={(event) => {
+                  if (event.pointerType !== 'mouse' || hoverTimer.current !== undefined) return;
+                  const button = event.currentTarget;
+                  hoverTimer.current = window.setTimeout(() => openCard(button, topic.id, true), 220);
                 }}
-                onMouseEnter={(e) => {
-                  e.currentTarget.style.borderColor = 'rgba(214, 82, 58, 0.45)';
-                  e.currentTarget.style.transform = 'translateY(-2px)';
-                }}
-                onMouseLeave={(e) => {
-                  e.currentTarget.style.borderColor = 'var(--border)';
-                  e.currentTarget.style.transform = 'translateY(0)';
-                }}
-                style={{
-                  background: 'var(--bg-secondary)',
-                  border: '1px solid var(--border)',
-                  borderRadius: 14,
-                  padding: '22px 24px',
-                  display: 'flex',
-                  flexDirection: 'column',
-                  gap: 18,
-                  cursor: 'pointer',
-                  transition: 'border-color 0.18s ease, transform 0.18s ease',
-                }}
+                onPointerLeave={cancelHover}
+                onClick={(event) => openCard(event.currentTarget, topic.id, false)}
               >
-                {/* Header */}
-                <div
-                  style={{
-                    display: 'flex',
-                    alignItems: 'baseline',
-                    justifyContent: 'space-between',
-                    gap: 12,
-                  }}
-                >
-                  <h2
-                    style={{
-                      margin: 0,
-                      fontSize: 17,
-                      fontWeight: 700,
-                      color: 'var(--text-primary)',
-                      letterSpacing: '-0.01em',
-                    }}
-                  >
-                    {topic.name}
-                  </h2>
-                  <span
-                    style={{
-                      display: 'inline-flex',
-                      alignItems: 'center',
-                      gap: 4,
-                      fontFamily: "'JetBrains Mono', monospace",
-                      fontSize: 10.5,
-                      color: 'var(--text-muted)',
-                      textTransform: 'uppercase',
-                      letterSpacing: '0.08em',
-                      flexShrink: 0,
-                    }}
-                  >
-                    <span>{topic.category}</span>
-                    <ArrowUpRight size={12} style={{ opacity: 0.7 }} />
-                  </span>
-                </div>
-
-                {/* Overall Time & Space Strip */}
-                <div
-                  style={{
-                    display: 'grid',
-                    gridTemplateColumns: 'repeat(4, minmax(0, 1fr))',
-                    gap: 10,
-                    padding: '10px 12px',
-                    background: 'var(--bg-primary)',
-                    border: '1px solid var(--border-subtle)',
-                    borderRadius: 10,
-                  }}
-                >
-                  <div>
-                    <div
-                      style={{
-                        fontSize: 9.5,
-                        color: 'var(--text-muted)',
-                        fontFamily: "'JetBrains Mono', monospace",
-                        textTransform: 'uppercase',
-                        letterSpacing: '0.06em',
-                        marginBottom: 3,
-                      }}
-                    >
-                      Best
-                    </div>
-                    <div
-                      style={{
-                        fontSize: 12,
-                        fontWeight: 600,
-                        fontFamily: "'JetBrains Mono', monospace",
-                        color: getComplexityColor(topic.timeComplexity.best),
-                      }}
-                    >
-                      {topic.timeComplexity.best}
-                    </div>
-                  </div>
-                  <div>
-                    <div
-                      style={{
-                        fontSize: 9.5,
-                        color: 'var(--text-muted)',
-                        fontFamily: "'JetBrains Mono', monospace",
-                        textTransform: 'uppercase',
-                        letterSpacing: '0.06em',
-                        marginBottom: 3,
-                      }}
-                    >
-                      Average
-                    </div>
-                    <div
-                      style={{
-                        fontSize: 12,
-                        fontWeight: 600,
-                        fontFamily: "'JetBrains Mono', monospace",
-                        color: getComplexityColor(topic.timeComplexity.average),
-                      }}
-                    >
-                      {topic.timeComplexity.average}
-                    </div>
-                  </div>
-                  <div>
-                    <div
-                      style={{
-                        fontSize: 9.5,
-                        color: 'var(--text-muted)',
-                        fontFamily: "'JetBrains Mono', monospace",
-                        textTransform: 'uppercase',
-                        letterSpacing: '0.06em',
-                        marginBottom: 3,
-                      }}
-                    >
-                      Worst
-                    </div>
-                    <div
-                      style={{
-                        fontSize: 12,
-                        fontWeight: 600,
-                        fontFamily: "'JetBrains Mono', monospace",
-                        color: getComplexityColor(topic.timeComplexity.worst),
-                      }}
-                    >
-                      {topic.timeComplexity.worst}
-                    </div>
-                  </div>
-                  <div>
-                    <div
-                      style={{
-                        fontSize: 9.5,
-                        color: 'var(--text-muted)',
-                        fontFamily: "'JetBrains Mono', monospace",
-                        textTransform: 'uppercase',
-                        letterSpacing: '0.06em',
-                        marginBottom: 3,
-                      }}
-                    >
-                      Space
-                    </div>
-                    <div
-                      style={{
-                        fontSize: 12,
-                        fontWeight: 600,
-                        fontFamily: "'JetBrains Mono', monospace",
-                        color: 'var(--text-primary)',
-                      }}
-                    >
-                      {topic.spaceComplexity}
-                    </div>
-                  </div>
-                </div>
-
-                {/* Operations Table: Operation | Time | Space */}
-                <div>
-                  <div
-                    style={{
-                      display: 'grid',
-                      gridTemplateColumns: '1.5fr 1fr 0.9fr',
-                      gap: 10,
-                      paddingBottom: 6,
-                      borderBottom: '1px solid var(--border)',
-                      fontFamily: "'JetBrains Mono', monospace",
-                      fontSize: 10,
-                      textTransform: 'uppercase',
-                      letterSpacing: '0.08em',
-                      color: 'var(--text-muted)',
-                    }}
-                  >
-                    <span>Operation</span>
-                    <span>Time</span>
-                    <span style={{ textAlign: 'right' }}>Space</span>
-                  </div>
-
-                  <div>
-                    {topic.operations.map((op, i) => (
-                      <div
-                        key={op.name}
-                        style={{
-                          display: 'grid',
-                          gridTemplateColumns: '1.5fr 1fr 0.9fr',
-                          gap: 10,
-                          alignItems: 'baseline',
-                          padding: '8px 0',
-                          borderBottom:
-                            i < topic.operations.length - 1
-                              ? '1px solid var(--border-subtle)'
-                              : 'none',
-                          fontSize: 12.5,
-                        }}
-                      >
-                        <span style={{ color: 'var(--text-secondary)', fontWeight: 500 }}>
-                          {op.name}
-                        </span>
-                        <span
-                          style={{
-                            fontFamily: "'JetBrains Mono', monospace",
-                            fontSize: 11.5,
-                            fontWeight: 600,
-                            color: getComplexityColor(op.time),
-                          }}
-                        >
-                          {op.time}
-                        </span>
-                        <span
-                          style={{
-                            fontFamily: "'JetBrains Mono', monospace",
-                            fontSize: 11.5,
-                            color: 'var(--text-primary)',
-                            textAlign: 'right',
-                          }}
-                        >
-                          {op.space}
-                        </span>
-                      </div>
-                    ))}
-                  </div>
-                </div>
-              </article>
+                {topic.name}
+              </button>
             ))}
           </div>
         ) : (
@@ -779,7 +586,8 @@ export const DsaHub: React.FC<DsaHubProps> = ({ onBackToHome }) => {
             topic={selectedTopic}
             currentIndex={safeIdx}
             totalCount={activeList.length}
-            onClose={() => setSelectedTopicId(null)}
+            onClose={closeTopic}
+            dismissOnLeave={openedByHover.current}
             onPrev={() =>
               setSelectedTopicId(
                 activeList[(safeIdx - 1 + activeList.length) % activeList.length].id,
