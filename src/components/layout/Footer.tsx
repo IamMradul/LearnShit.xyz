@@ -299,11 +299,11 @@ export const Footer: React.FC<FooterProps> = ({ onOpenResources, onOpenDsa }) =>
                 Algorithm Playgrounds
               </a>
               <a
-                href="/dsa"
+                href="/cheatsheet"
                 onClick={(e) => {
                   e.preventDefault();
                   if (onOpenDsa) onOpenDsa();
-                  else navigate('/dsa');
+                  else navigate('/cheatsheet');
                 }}
                 style={{
                   fontFamily: "'Inter', sans-serif",
@@ -315,7 +315,7 @@ export const Footer: React.FC<FooterProps> = ({ onOpenResources, onOpenDsa }) =>
                 onMouseEnter={(e) => (e.currentTarget.style.color = 'var(--accent, #D6523A)')}
                 onMouseLeave={(e) => (e.currentTarget.style.color = 'var(--text-secondary)')}
               >
-                DSA Guides &amp; Patterns
+                Cheatsheet
               </a>
               <a
                 href="/resources?tab=sheets"

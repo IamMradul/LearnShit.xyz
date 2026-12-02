@@ -59,7 +59,7 @@ export default function App() {
   }, []);
 
   const handleOpenDsa = useCallback(() => {
-    navigate('/dsa');
+    navigate('/cheatsheet');
   }, []);
 
   const handleOpenBooks = useCallback(() => {

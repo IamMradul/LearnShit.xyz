@@ -57,6 +57,7 @@ export function parseRoute(
     return { route: 'visualizer', pathname: cleanPath, search, tab, hash };
   }
   if (
+    cleanPath === '/cheatsheet' ||
     cleanPath === '/dsa' ||
     cleanPath === '/algorithms' ||
     cleanPath === '/data-structures' ||

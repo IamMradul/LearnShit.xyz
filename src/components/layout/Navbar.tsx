@@ -138,7 +138,7 @@ export const Navbar: React.FC<NavbarProps> = ({
     if (onOpenDsa) {
       onOpenDsa();
     } else {
-      navigate('/dsa');
+      navigate('/cheatsheet');
     }
   };
 
@@ -419,9 +419,9 @@ export const Navbar: React.FC<NavbarProps> = ({
               <span>DSA Sheet</span>
             </a>
 
-            {/* DSA Guide (Data Structures & Algorithms Encyclopedia) */}
+            {/* Cheatsheet */}
             <a
-              href="/dsa"
+              href="/cheatsheet"
               onClick={(e) => {
                 e.preventDefault();
                 handleDsaClick();
@@ -735,7 +735,7 @@ export const Navbar: React.FC<NavbarProps> = ({
           </a>
 
           <a
-            href="/dsa"
+            href="/cheatsheet"
             onClick={(e) => {
               e.preventDefault();
               handleDsaClick();

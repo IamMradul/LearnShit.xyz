@@ -108,7 +108,7 @@ export const PlaygroundsPage: React.FC = () => {
               <span>Launch Full Code Visualizer</span>
             </a>
             <a
-              href="/dsa"
+              href="/cheatsheet"
               style={{
                 display: 'inline-flex',
                 alignItems: 'center',
@@ -125,7 +125,7 @@ export const PlaygroundsPage: React.FC = () => {
               }}
             >
               <BookOpen size={14} aria-hidden="true" />
-              <span>DSA Curriculum &amp; Patterns</span>
+              <span>Cheatsheet</span>
             </a>
             <a
               href="/resources?tab=sheets"
